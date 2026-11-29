@@ -40,18 +40,19 @@
         .container { max-width: 900px; margin: 0 auto; }
         /* NAVEGAÇÃO PRINCIPAL */
         .main-nav {
-            display: flex;
+            display: flex !important;
             justify-content: center;
-            gap: 15px;
+            align-items: center;
+            gap: 12px;
             margin-bottom: 25px;
             flex-wrap: wrap;
         }
         .nav-btn {
             background: var(--bg-card);
             border: 2px solid var(--border-color);
-            padding: 12px 25px;
+            padding: 11px 20px;
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
+            font-size: 1.02rem;
             cursor: pointer;
             border-radius: 8px;
             color: var(--primary-burgundy);
@@ -67,9 +68,9 @@
         .kids-toggle-btn {
             background: #FFF4D6;
             border: 2px solid var(--accent-gold);
-            padding: 12px 20px;
+            padding: 11px 20px;
             font-family: 'Cinzel', serif;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             cursor: pointer;
             border-radius: 999px;
             color: #7A4900;
@@ -381,10 +382,10 @@
 </head>
 <body>
     <div class="container">
-        <nav class="main-nav">
-            <button class="nav-btn" id="btn-nav-escritura" onclick="switchApp('escritura')">📖 Sagrada Escritura</button>
-            <button class="nav-btn" id="btn-nav-santo" onclick="switchApp('santo')">🕯️ Santo do Dia</button>
-            <button class="nav-btn" id="btn-nav-evangelho" onclick="switchApp('evangelho')">🕊️ Evangelho do Dia</button>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <button type="button" class="nav-btn" id="btn-nav-escritura" onclick="switchApp('escritura')">📖 Sagrada Escritura</button>
+            <button type="button" class="nav-btn" id="btn-nav-santo" onclick="switchApp('santo')">🕯️ Santo do Dia</button>
+            <button type="button" class="nav-btn" id="btn-nav-evangelho" onclick="switchApp('evangelho')">🕊️ Evangelho do Dia</button>
             <button type="button" class="kids-toggle-btn" id="btn-toggle-kids" onclick="toggleModoKids()">🌟 Versão Kids: OFF</button>
         </nav>
         <header>
@@ -393,10 +394,10 @@
             <div class="kids-badge" id="kids-badge"></div>
         </header>
         <div class="font-controls">
-            <button class="tab-btn" onclick="mudarTamanhoLetra(1)">A+</button>
-            <button class="tab-btn" onclick="mudarTamanhoLetra(-1)">A-</button>
-            <button class="tab-btn" id="btn-leitura" onclick="toggleModoLeitura()">📖 Modo Leitura</button>
-            <button class="tab-btn" id="btn-compartilhar" onclick="compartilharPagina()">Compartilhar</button>
+            <button type="button" class="tab-btn" onclick="mudarTamanhoLetra(1)">A+</button>
+            <button type="button" class="tab-btn" onclick="mudarTamanhoLetra(-1)">A-</button>
+            <button type="button" class="tab-btn" id="btn-leitura" onclick="toggleModoLeitura()">📖 Modo Leitura</button>
+            <button type="button" class="tab-btn" id="btn-compartilhar" onclick="compartilharPagina()">Compartilhar</button>
         </div>
         <!-- ==============================================
              SEÇÃO 1: SAGRADA ESCRITURA
@@ -512,9 +513,9 @@
                     <div class="accordion-header" id="escritura-accordion-header">COMENTÁRIO & REFLEXÃO</div>
                     <div class="accordion-content">
                         <div class="tabs-nav">
-                            <button class="tab-btn active" id="btn-tab-1" onclick="openTab(event, 'tab-comentario', 'escritura')">Comentário Teológico</button>
-                            <button class="tab-btn" id="btn-tab-2" onclick="openTab(event, 'tab-geografia', 'escritura')">Notas & Geografia</button>
-                            <button class="tab-btn" id="btn-tab-3" onclick="openTab(event, 'tab-reflexao', 'escritura')">Exame & Reflexão</button>
+                            <button type="button" class="tab-btn active" id="btn-tab-1" onclick="openTab(event, 'tab-comentario', 'escritura')">Comentário Teológico</button>
+                            <button type="button" class="tab-btn" id="btn-tab-2" onclick="openTab(event, 'tab-geografia', 'escritura')">Notas & Geografia</button>
+                            <button type="button" class="tab-btn" id="btn-tab-3" onclick="openTab(event, 'tab-reflexao', 'escritura')">Exame & Reflexão</button>
                         </div>
                         <div id="tab-comentario" class="tab-pane active escritura-tab">
                             <h3 class="titulo-secao-leitura" id="leitura-tab-1">Comentário Teológico</h3>
@@ -545,7 +546,7 @@
                     <button type="button" class="step-btn" onclick="navegarSanto(-1)">←</button>
                     <button type="button" class="step-btn" onclick="navegarSanto(1)">→</button>
                 </div>
-                <button class="tab-btn" onclick="setTodaySanto(true)">Ir para Hoje</button>
+                <button type="button" class="tab-btn" onclick="setTodaySanto(true)">Ir para Hoje</button>
             </div>
             <main>
                 <article class="content-card">
@@ -564,8 +565,8 @@
                     <div class="accordion-header" id="santo-accordion-header">VIRTUDE & ORAÇÃO</div>
                     <div class="accordion-content">
                         <div class="tabs-nav">
-                            <button class="tab-btn active" id="btn-santo-tab-1" onclick="openTab(event, 'tab-virtude', 'santo')">Reflexão da Virtude</button>
-                            <button class="tab-btn" id="btn-santo-tab-2" onclick="openTab(event, 'tab-oracao', 'santo')">Oração Litúrgica</button>
+                            <button type="button" class="tab-btn active" id="btn-santo-tab-1" onclick="openTab(event, 'tab-virtude', 'santo')">Reflexão da Virtude</button>
+                            <button type="button" class="tab-btn" id="btn-santo-tab-2" onclick="openTab(event, 'tab-oracao', 'santo')">Oração Litúrgica</button>
                         </div>
                         <div id="tab-virtude" class="tab-pane active santo-tab">
                             <h3 class="titulo-secao-leitura" id="leitura-santo-tab-1">Virtude</h3>
@@ -592,7 +593,7 @@
                     <button type="button" class="step-btn" onclick="navegarEvangelho(-1)">←</button>
                     <button type="button" class="step-btn" onclick="navegarEvangelho(1)">→</button>
                 </div>
-                <button class="tab-btn" onclick="setTodayEvangelho(true)">Ir para Hoje</button>
+                <button type="button" class="tab-btn" onclick="setTodayEvangelho(true)">Ir para Hoje</button>
             </div>
             <main>
                 <article class="content-card">
@@ -684,7 +685,7 @@
                 btnKids.textContent = '🌟 Versão Kids: ON';
                 siteTitle.textContent = 'ESCRITURA & TRADIÇÃO KIDS';
                 siteSubtitle.textContent = 'Histórias, Santos e Evangelho para Crianças';
-                kidsBadge.textContent = 'Versão Kids ativa (Escritura, Santo e Evangelho)';
+                kidsBadge.textContent = 'Versão Kids ativa — Use o menu acima para alternar entre Escritura, Santo e Evangelho';
                 grupoLivro.style.display = 'none';
                 grupoCap.style.display = 'none';
                 grupoHist.style.display = 'flex';
@@ -1047,13 +1048,15 @@
                     document.getElementById('santo-historia').innerHTML = santo.historia_completa || santo.historia_kids || '<p class="loading-text">História em breve.</p>';
                     document.getElementById('santo-virtude').innerHTML = santo.virtude_reflexao || santo.exemplo_kids || '<p>Conteúdo em breve.</p>';
                     document.getElementById('santo-oracao').innerHTML = santo.oracao || santo.oracao_kids || '<p>Conteúdo em breve.</p>';
+                } else if (modoKidsAtivo) {
+                    const diaFmt = `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+                    document.getElementById('santo-title').textContent = `Amigo de Deus do Dia (${diaFmt}) — Kids`;
+                    document.getElementById('santo-historia').innerHTML = `<p>Hoje celebramos os santos que amaram a Deus e cuidaram das pessoas com carinho no dia ${diaFmt}. A história infantil específica desta data ainda será cadastrada no banco.</p>`;
+                    document.getElementById('santo-virtude').innerHTML = '<p>Ser amigo de Deus no dia a dia: falar a verdade, ajudar em casa e tratar todos com bondade.</p>';
+                    document.getElementById('santo-oracao').innerHTML = '<p>Senhor, obrigado pelos santos que nos mostram o caminho do bem. Ajuda-me a amar e servir com alegria. Amém.</p>';
                 } else {
-                    document.getElementById('santo-title').textContent = modoKidsAtivo
-                        ? `Santo Kids — ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`
-                        : `Dia ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
-                    document.getElementById('santo-historia').innerHTML = modoKidsAtivo
-                        ? '<p class="loading-text">A versão kids do santo deste dia ainda não foi cadastrada.</p>'
-                        : '<p class="loading-text">A história deste santo ainda está sendo escrita pelo robô. Volte mais tarde!</p>';
+                    document.getElementById('santo-title').textContent = `Dia ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+                    document.getElementById('santo-historia').innerHTML = '<p class="loading-text">A história deste santo ainda está sendo escrita pelo robô. Volte mais tarde!</p>';
                     document.getElementById('santo-virtude').innerHTML = '<p>Conteúdo em breve.</p>';
                     document.getElementById('santo-oracao').innerHTML = '<p>Conteúdo em breve.</p>';
                 }
@@ -1130,10 +1133,10 @@
                         htmlSaida = `<div>${item.conteudo_completo}</div>`;
                     }
                     document.getElementById('evangelho-texto').innerHTML = htmlSaida;
+                } else if (modoKidsAtivo) {
+                    document.getElementById('evangelho-texto').innerHTML = `<p>A versão kids do Evangelho do Dia para ${dataFormatada} ainda será cadastrada na tabela <strong>liturgia_diaria_kids</strong>.</p><p>Enquanto isso, você pode usar os botões <strong>Sagrada Escritura</strong> (com Histórias Kids) ou <strong>Santo do Dia</strong> lá no topo para navegar.</p>`;
                 } else {
-                    document.getElementById('evangelho-texto').innerHTML = modoKidsAtivo
-                        ? `<p class="loading-text">Ainda não há Evangelho Kids cadastrado para ${dataFormatada}.</p>`
-                        : `<p class="loading-text">Ainda não há Evangelho cadastrado para ${dataFormatada}.</p>`;
+                    document.getElementById('evangelho-texto').innerHTML = `<p class="loading-text">Ainda não há Evangelho cadastrado para ${dataFormatada}.</p>`;
                 }
             } catch (error) {
                 console.error('Erro:', error);
