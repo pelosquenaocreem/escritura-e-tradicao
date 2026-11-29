@@ -685,7 +685,7 @@
                 btnKids.textContent = '🌟 Versão Kids: ON';
                 siteTitle.textContent = 'ESCRITURA & TRADIÇÃO KIDS';
                 siteSubtitle.textContent = 'Histórias, Santos e Evangelho para Crianças';
-                kidsBadge.textContent = 'Versão Kids ativa — Use o menu acima para alternar entre Escritura, Santo e Evangelho';
+                kidsBadge.textContent = 'Versão Kids ativa';
                 grupoLivro.style.display = 'none';
                 grupoCap.style.display = 'none';
                 grupoHist.style.display = 'flex';
@@ -1134,7 +1134,7 @@
                     }
                     document.getElementById('evangelho-texto').innerHTML = htmlSaida;
                 } else if (modoKidsAtivo) {
-                    document.getElementById('evangelho-texto').innerHTML = `<p>A versão kids do Evangelho do Dia para ${dataFormatada} ainda será cadastrada na tabela <strong>liturgia_diaria_kids</strong>.</p><p>Enquanto isso, você pode usar os botões <strong>Sagrada Escritura</strong> (com Histórias Kids) ou <strong>Santo do Dia</strong> lá no topo para navegar.</p>`;
+                    document.getElementById('evangelho-texto').innerHTML = `<p>A versão kids do Evangelho do Dia para ${dataFormatada} ainda será cadastrada na tabela <strong>liturgia_diaria_kids</strong>.</p>`;
                 } else {
                     document.getElementById('evangelho-texto').innerHTML = `<p class="loading-text">Ainda não há Evangelho cadastrado para ${dataFormatada}.</p>`;
                 }
