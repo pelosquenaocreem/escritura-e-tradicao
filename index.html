@@ -1,185 +1,289 @@
-<!-- Botão de apoio (coloque onde quiser que ele apareça, ex: cabeçalho ou rodapé) -->
-<button type="button" class="btn-apoiar" onclick="abrirModalApoio()">
-  ☕ Apoiar o projeto
-</button>
-
-<!-- Janela (Modal) com a chave Pix -->
-<div id="modal-apoio" class="modal-apoio-overlay" onclick="fecharModalApoio(event)">
-  <div class="modal-apoio-card" onclick="event.stopPropagation()">
-    <button type="button" class="modal-apoio-fechar" onclick="fecharModalApoio()" aria-label="Fechar">&times;</button>
-    
-    <h3>Apoiar o projeto</h3>
-    <p>
-      Contribuição única e de valor livre via Pix, sem cadastro e sem mensalidade. 
-      Copie a chave abaixo e escolha o valor que desejar no aplicativo do seu banco:
-    </p>
-
-    <div class="pix-box">
-      <span id="chave-pix-texto">01458949320</span>
-      <button type="button" id="btn-copiar-pix" onclick="copiarChavePix()">
-        Copiar chave
-      </button>
-    </div>
-
-    <small id="pix-feedback" class="pix-feedback">Chave Pix copiada!</small>
-  </div>
-</div>
-
-<style>
-  .btn-apoiar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #fff;
-    background-color: #7c5832;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-  }
-
-  .btn-apoiar:hover {
-    background-color: #634526;
-  }
-
-  .btn-apoiar:active {
-    transform: scale(0.98);
-  }
-
-  .modal-apoio-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .modal-apoio-overlay.ativo {
-    display: flex;
-  }
-
-  .modal-apoio-card {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    background: #ffffff;
-    color: #1f2937;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    font-family: system-ui, -apple-system, sans-serif;
-    text-align: center;
-  }
-
-  .modal-apoio-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.25rem;
-    color: #111827;
-  }
-
-  .modal-apoio-card p {
-    margin: 0 0 18px;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #4b5563;
-  }
-
-  .modal-apoio-fechar {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: #6b7280;
-    cursor: pointer;
-  }
-
-  .pix-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: #f3f4f6;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-
-  #chave-pix-texto {
-    font-family: monospace;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #111827;
-    user-select: all;
-  }
-
-  #btn-copiar-pix {
-    padding: 8px 14px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #fff;
-    background-color: #16a34a;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  #btn-copiar-pix:hover {
-    background-color: #15803d;
-  }
-
-  .pix-feedback {
-    display: block;
-    margin-top: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #16a34a;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .pix-feedback.visivel {
-    opacity: 1;
-  }
-</style>
-
-<script>
-  function abrirModalApoio() {
-    document.getElementById('modal-apoio').classList.add('ativo');
-  }
-
-  function fecharModalApoio() {
-    document.getElementById('modal-apoio').classList.remove('ativo');
-  }
-
-  function copiarChavePix() {
-    const chave = '01458949320';
-    const feedback = document.getElementById('pix-feedback');
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(chave).then(() => mostrarConfirmacaoPix(feedback));
-    } else {
-      const temp = document.createElement('textarea');
-      temp.value = chave;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      mostrarConfirmacaoPix(feedback);
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escritura e Tradição — Liturgia das Horas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
 
-  function mostrarConfirmacaoPix(el) {
-    el.classList.add('visivel');
-    setTimeout(() => el.classList.remove('visivel'), 2500);
-  }
-</script>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #faf8f5;
+      color: #1f2937;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e0d8;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #4a3520;
+      text-decoration: none;
+    }
+
+    .btn-apoiar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #7c5832;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-apoiar:hover {
+      background-color: #634526;
+    }
+
+    .btn-apoiar:active {
+      transform: scale(0.98);
+    }
+
+    main {
+      flex: 1;
+      max-width: 760px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    main h1 {
+      font-size: 2rem;
+      color: #3b2a1a;
+      margin-bottom: 12px;
+    }
+
+    main p {
+      font-size: 1.05rem;
+      color: #4b5563;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      border-top: 1px solid #e5e0d8;
+      padding: 20px;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* Modal de Apoio */
+    .modal-apoio-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-apoio-overlay.ativo {
+      display: flex;
+    }
+
+    .modal-apoio-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 12px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+    }
+
+    .modal-apoio-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: #111827;
+    }
+
+    .modal-apoio-card p {
+      margin: 0 0 18px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    .modal-apoio-fechar {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #6b7280;
+      cursor: pointer;
+    }
+
+    .modal-apoio-fechar:hover {
+      color: #111827;
+    }
+
+    .pix-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    #chave-pix-texto {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+      user-select: all;
+    }
+
+    #btn-copiar-pix {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #16a34a;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    #btn-copiar-pix:hover {
+      background-color: #15803d;
+    }
+
+    .pix-feedback {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #16a34a;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .pix-feedback.visivel {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">Escritura e Tradição</a>
+    <button type="button" class="btn-apoiar" onclick="abrirModalApoio()">
+      ☕ Apoiar o projeto
+    </button>
+  </header>
+
+  <main>
+    <h1>Liturgia das Horas</h1>
+    <p>
+      Oração diária da Igreja e textos das horas canônicas organizados para acompanhar o ano litúrgico.
+    </p>
+    <button type="button" class="btn-apoiar" onclick="abrirModalApoio()">
+      ☕ Apoiar o projeto
+    </button>
+  </main>
+
+  <footer>
+    Escritura e Tradição
+  </footer>
+
+  <!-- Janela (Modal) com a chave Pix -->
+  <div id="modal-apoio" class="modal-apoio-overlay" onclick="fecharModalApoio()">
+    <div class="modal-apoio-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-apoio-fechar" onclick="fecharModalApoio()" aria-label="Fechar">&times;</button>
+
+      <h2>Apoiar o projeto</h2>
+      <p>
+        Contribuição única e de valor livre via Pix, sem cadastro e sem mensalidade.
+        Copie a chave abaixo e escolha o valor que desejar no aplicativo do seu banco:
+      </p>
+
+      <div class="pix-box">
+        <span id="chave-pix-texto">01458949320</span>
+        <button type="button" id="btn-copiar-pix" onclick="copiarChavePix()">
+          Copiar chave
+        </button>
+      </div>
+
+      <small id="pix-feedback" class="pix-feedback">Chave Pix copiada!</small>
+    </div>
+  </div>
+
+  <script>
+    function abrirModalApoio() {
+      document.getElementById('modal-apoio').classList.add('ativo');
+    }
+
+    function fecharModalApoio() {
+      document.getElementById('modal-apoio').classList.remove('ativo');
+    }
+
+    function copiarChavePix() {
+      const chave = '01458949320';
+      const feedback = document.getElementById('pix-feedback');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(chave).then(() => mostrarConfirmacaoPix(feedback));
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = chave;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        mostrarConfirmacaoPix(feedback);
+      }
+    }
+
+    function mostrarConfirmacaoPix(el) {
+      el.classList.add('visivel');
+      setTimeout(() => el.classList.remove('visivel'), 2500);
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        fecharModalApoio();
+      }
+    });
+  </script>
+
+</body>
+</html>
