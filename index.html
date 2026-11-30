@@ -597,8 +597,12 @@
             <div class="dock-selectors" id="dock-selectors-horas" style="display:none;">
                 <input type="date" id="date-horas" min="2027-01-01" max="2027-12-31" aria-label="Data da Liturgia das Horas" onchange="fetchHorasFromSupabase(true)">
                 <select id="hora-select" aria-label="Hora canônica" onchange="fetchHorasFromSupabase(true)">
+                    <option value="oficio-leituras">Ofício das Leituras</option>
                     <option value="laudes">Laudes</option>
                     <option value="hora-media">Hora Média</option>
+                    <option value="terca">Terça</option>
+                    <option value="sexta">Sexta</option>
+                    <option value="noa">Noa</option>
                     <option value="vesperas">Vésperas</option>
                     <option value="completas">Completas</option>
                 </select>
@@ -657,8 +661,12 @@
             4: 'Quinta-feira', 5: 'Sexta-feira', 6: 'Sábado'
         };
         const NOMES_HORAS = {
+            'oficio-leituras': 'Ofício das Leituras',
             'laudes': 'Laudes',
             'hora-media': 'Hora Média',
+            'terca': 'Terça',
+            'sexta': 'Sexta',
+            'noa': 'Noa',
             'vesperas': 'Vésperas',
             'completas': 'Completas'
         };
@@ -793,7 +801,7 @@
                 if (!dataHoras) {
                     irPara2027Horas(atualizarUrl);
                 } else {
-                    const horaAtual = document.getElementById('hora-select').value || 'laudes';
+                    const horaAtual = document.getElementById('hora-select').value || 'oficio-leituras';
                     if (atualizarUrl) atualizarEnderecoURL('/horas', { data: dataHoras, hora: horaAtual });
                     fetchHorasFromSupabase(atualizarUrl);
                 }
@@ -1014,8 +1022,8 @@
 
         async function fetchHorasFromSupabase(atualizarUrl = true) {
             const dateInput = document.getElementById('date-horas').value || '2027-01-01';
-            const horaSlug = document.getElementById('hora-select').value || 'laudes';
-            const nomeHora = NOMES_HORAS[horaSlug] || 'Laudes';
+            const horaSlug = document.getElementById('hora-select').value || 'oficio-leituras';
+            const nomeHora = NOMES_HORAS[horaSlug] || 'Ofício das Leituras';
             if (atualizarUrl && secaoAtivaAtual === 'horas') {
                 atualizarEnderecoURL('/horas', { data: dateInput, hora: horaSlug });
             }
