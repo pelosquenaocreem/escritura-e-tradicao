@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escritura & Tradição — Bíblia e Santo do Dia</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Proza+Libre:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-parchment: #F6F1E5;
@@ -20,7 +20,8 @@
         body {
             background-color: var(--bg-parchment);
             color: var(--text-dark);
-            font-family: 'Proza Libre', Georgia, serif;
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 500;
             line-height: 1.8;
             padding: 16px 16px 115px 16px;
         }
@@ -46,9 +47,10 @@
             letter-spacing: 1.5px;
         }
         .subtitle {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Lora', Georgia, serif;
             font-style: italic;
-            font-size: 1.08rem;
+            font-weight: 500;
+            font-size: 1.05rem;
             color: var(--text-muted);
         }
 
@@ -75,9 +77,9 @@
             border-bottom: 1px solid var(--border-color);
         }
         .evangelho-tempo {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Lora', Georgia, serif;
             color: var(--text-muted);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 600;
             line-height: 1.45;
             margin-bottom: 4px;
@@ -85,7 +87,7 @@
         .evangelho-festa {
             font-family: 'Cinzel', serif;
             color: var(--primary-burgundy);
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 700;
             line-height: 1.4;
             margin-bottom: 8px;
@@ -109,10 +111,11 @@
             margin-bottom: 4px;
         }
         .homilia-fonte {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Lora', Georgia, serif;
             font-style: italic;
+            font-weight: 500;
             color: var(--text-muted);
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             margin-bottom: 16px;
         }
 
@@ -156,54 +159,13 @@
         }
 
         .main-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 500;
+            font-size: 1.18rem;
+            line-height: 1.85;
             text-align: left;
         }
-        .main-text p { margin-bottom: 15px; }
-
-        /* ABAS SECUNDÁRIAS */
-        .accordion-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .accordion-content { padding: 22px; }
-        .tabs-nav {
-            display: flex;
-            gap: 8px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 12px;
-            margin-bottom: 18px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            padding: 8px 14px;
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border-radius: 6px;
-            color: var(--text-dark);
-            font-weight: bold;
-        }
-        .tab-btn.active {
-            background: var(--primary-burgundy);
-            color: #FFF;
-            border-color: var(--primary-burgundy);
-        }
-        .tab-pane { display: none; }
-        .tab-pane.active { display: block; }
-        .secondary-text {
-            font-size: 1.06rem;
-            color: var(--text-dark);
-            line-height: 1.85;
-        }
-        .secondary-text p { margin-bottom: 15px; }
+        .main-text p { margin-bottom: 16px; }
         .loading-text {
             text-align: center;
             font-style: italic;
@@ -266,7 +228,8 @@
             padding: 6px 10px;
             border: 1px solid var(--accent-gold-light);
             background: #FFF;
-            font-family: 'Proza Libre', serif;
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 500;
             font-size: 0.88rem;
             color: var(--text-dark);
             border-radius: 6px;
@@ -328,20 +291,14 @@
             color: #000000;
             padding-bottom: 56px;
         }
-        body.modo-leitura header,
-        body.modo-leitura .tabs-nav {
+        body.modo-leitura header {
             display: none;
         }
-        body.modo-leitura .content-card,
-        body.modo-leitura .accordion-section {
+        body.modo-leitura .content-card {
             border: none;
             box-shadow: none;
             background: transparent;
             padding: 8px 0;
-        }
-        body.modo-leitura .tab-pane {
-            display: block !important;
-            margin-bottom: 36px;
         }
     </style>
 </head>
@@ -367,24 +324,6 @@
                         <p class="loading-text">Carregando capítulo...</p>
                     </div>
                 </article>
-                <section class="accordion-section">
-                    <div class="accordion-content">
-                        <div class="tabs-nav">
-                            <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-comentario', 'escritura')">Comentário</button>
-                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-geografia', 'escritura')">Geografia & Notas</button>
-                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-reflexao', 'escritura')">Reflexão</button>
-                        </div>
-                        <div id="tab-comentario" class="tab-pane active escritura-tab">
-                            <div class="secondary-text" id="text-comentario">Carregando...</div>
-                        </div>
-                        <div id="tab-geografia" class="tab-pane escritura-tab">
-                            <div class="secondary-text" id="text-geografia">Carregando...</div>
-                        </div>
-                        <div id="tab-reflexao" class="tab-pane escritura-tab">
-                            <div class="secondary-text" id="text-reflexao">Carregando...</div>
-                        </div>
-                    </div>
-                </section>
             </main>
         </div>
 
@@ -403,20 +342,6 @@
                         <p class="loading-text">Buscando a história do santo...</p>
                     </div>
                 </article>
-                <section class="accordion-section">
-                    <div class="accordion-content">
-                        <div class="tabs-nav">
-                            <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-virtude', 'santo')">Virtude</button>
-                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-oracao', 'santo')">Oração</button>
-                        </div>
-                        <div id="tab-virtude" class="tab-pane active santo-tab">
-                            <div class="secondary-text" id="santo-virtude">Carregando virtude...</div>
-                        </div>
-                        <div id="tab-oracao" class="tab-pane santo-tab">
-                            <div class="secondary-text" id="santo-oracao">Carregando oração...</div>
-                        </div>
-                    </div>
-                </section>
             </main>
         </div>
 
@@ -437,7 +362,6 @@
     <div class="bottom-dock-wrap">
         <button type="button" class="dock-toggle-pill" id="btn-toggle-dock" onclick="toggleDock()">∨ Menu</button>
         <div class="bottom-dock" id="bottom-dock">
-            <!-- Seletores contextuais da seção ativa -->
             <div class="dock-selectors" id="dock-selectors-escritura">
                 <select id="book-select" aria-label="Livro" onchange="updateChapterOptions(1, true)">
                     <option value="genesis">Gênesis</option>
@@ -525,7 +449,6 @@
                 <button type="button" class="mini-action-btn" onclick="setTodayEvangelho(true)">Hoje</button>
             </div>
 
-            <!-- Linha principal: Anterior, Escritura, Santo, Evangelho, Próximo -->
             <div class="dock-main-row">
                 <button type="button" class="dock-btn" onclick="navegarAtual(-1)" title="Anterior">
                     <span class="icon">←</span>
@@ -549,7 +472,6 @@
                 </button>
             </div>
 
-            <!-- Ajustes discretos de leitura -->
             <div class="dock-sub-row">
                 <button type="button" class="mini-action-btn" onclick="mudarTamanhoLetra(-0.1)">A-</button>
                 <button type="button" class="mini-action-btn" onclick="mudarTamanhoLetra(0.1)">A+</button>
@@ -712,13 +634,10 @@
             }
         }
 
-        let tamanhoFonteMain = 1.35;
-        let tamanhoFonteSecundaria = 1.06;
+        let tamanhoFonteMain = 1.18;
         function mudarTamanhoLetra(delta) {
-            tamanhoFonteMain = Math.min(2.0, Math.max(1.0, tamanhoFonteMain + delta));
-            tamanhoFonteSecundaria = Math.min(1.6, Math.max(0.9, tamanhoFonteSecundaria + delta));
+            tamanhoFonteMain = Math.min(1.8, Math.max(0.95, tamanhoFonteMain + delta));
             document.querySelectorAll('.main-text').forEach(el => el.style.fontSize = tamanhoFonteMain + 'rem');
-            document.querySelectorAll('.secondary-text').forEach(el => el.style.fontSize = tamanhoFonteSecundaria + 'rem');
         }
 
         let modoLeituraAtivo = false;
@@ -732,15 +651,6 @@
                 document.body.classList.remove('modo-leitura');
                 btn.classList.remove('active');
             }
-        }
-
-        function openTab(evt, tabId, context) {
-            const panes = document.getElementsByClassName(context + '-tab');
-            for (let i = 0; i < panes.length; i++) panes[i].classList.remove('active');
-            const buttons = evt.currentTarget.parentElement.getElementsByClassName('tab-btn');
-            for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
-            document.getElementById(tabId).classList.add('active');
-            evt.currentTarget.classList.add('active');
         }
 
         function deslocarDataISO(dataISO, deltaDias) {
@@ -810,13 +720,9 @@
                         document.getElementById('santo-image-frame').style.display = 'flex';
                     }
                     document.getElementById('santo-historia').innerHTML = santo.historia_completa || '<p class="loading-text">História em breve.</p>';
-                    document.getElementById('santo-virtude').innerHTML = santo.virtude_reflexao || '<p>Conteúdo em breve.</p>';
-                    document.getElementById('santo-oracao').innerHTML = santo.oracao || '<p>Conteúdo em breve.</p>';
                 } else {
                     document.getElementById('santo-title').textContent = `Dia ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
                     document.getElementById('santo-historia').innerHTML = '<p class="loading-text">A história deste santo ainda não foi cadastrada.</p>';
-                    document.getElementById('santo-virtude').innerHTML = '<p>Conteúdo em breve.</p>';
-                    document.getElementById('santo-oracao').innerHTML = '<p>Conteúdo em breve.</p>';
                 }
             } catch (error) {
                 console.error('Erro:', error);
@@ -992,18 +898,12 @@
                         document.getElementById('image-frame').style.display = 'none';
                     }
                     document.getElementById('display-text').innerHTML = cap.texto_biblico || '<p class="loading-text">Capítulo sem conteúdo.</p>';
-                    document.getElementById('text-comentario').innerHTML = cap.comentario_completo || '<p>Comentário em breve.</p>';
-                    document.getElementById('text-geografia').innerHTML = cap.curiosidades_geografia || '<p>Notas em breve.</p>';
-                    document.getElementById('text-reflexao').innerHTML = cap.reflexao_perguntas || '<p>Reflexão em breve.</p>';
                 } else {
                     const nomeLivroExibicao = document.getElementById('book-select').options[document.getElementById('book-select').selectedIndex].text;
                     document.getElementById('display-title').textContent = `${nomeLivroExibicao} ${chapter}`;
                     document.getElementById('display-image-caption').style.display = 'none';
                     document.getElementById('image-frame').style.display = 'none';
                     document.getElementById('display-text').innerHTML = '<p class="loading-text">Este capítulo ainda não foi cadastrado no banco.</p>';
-                    document.getElementById('text-comentario').innerHTML = '<p>Sem comentário disponível.</p>';
-                    document.getElementById('text-geografia').innerHTML = '<p>Sem notas disponíveis.</p>';
-                    document.getElementById('text-reflexao').innerHTML = '<p>Sem reflexão disponível.</p>';
                 }
                 escrituraCarregada = true;
             } catch (error) {
