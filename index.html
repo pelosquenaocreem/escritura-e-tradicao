@@ -598,7 +598,7 @@
                 </article>
             </main>
         </div>
-        <!-- SEÇÃO 4: LITURGIA DAS HORAS (2027) -->
+        <!-- SEÇÃO 4: LITURGIA DAS HORAS -->
         <div id="app-horas" class="app-view">
             <main>
                 <article class="content-card">
@@ -716,7 +716,7 @@
                 <button type="button" class="mini-action-btn" onclick="setTodayEvangelho(true)">Hoje</button>
             </div>
             <div class="dock-selectors" id="dock-selectors-horas" style="display:none;">
-                <input type="date" id="date-horas" min="2027-01-01" max="2027-12-31" aria-label="Data da Liturgia das Horas" onchange="fetchHorasFromSupabase(true)">
+                <input type="date" id="date-horas" min="2026-12-01" max="2027-12-31" aria-label="Data da Liturgia das Horas" onchange="fetchHorasFromSupabase(true)">
                 <select id="hora-select" aria-label="Hora canônica" onchange="fetchHorasFromSupabase(true)">
                     <option value="oficio-leituras">Ofício das Leituras</option>
                     <option value="laudes">Laudes</option>
@@ -727,7 +727,7 @@
                     <option value="vesperas">Vésperas</option>
                     <option value="completas">Completas</option>
                 </select>
-                <button type="button" class="mini-action-btn" onclick="irPara2027Horas(true)">1º Jan/2027</button>
+                <button type="button" class="mini-action-btn" onclick="setTodayHoras(true)">Hoje</button>
             </div>
             <div class="dock-main-row">
                 <button type="button" class="dock-btn" onclick="navegarAtual(-1)" title="Anterior">
@@ -930,10 +930,10 @@
                     fetchEvangelhoFromSupabase(atualizarUrl);
                 }
             } else if (appName === 'horas') {
-                document.title = 'Liturgia das Horas (2027) — Escritura & Tradição';
+                document.title = 'Liturgia das Horas — Escritura & Tradição';
                 const dataHoras = document.getElementById('date-horas').value;
                 if (!dataHoras) {
-                    irPara2027Horas(atualizarUrl);
+                    setTodayHoras(atualizarUrl);
                 } else {
                     const horaAtual = document.getElementById('hora-select').value || 'oficio-leituras';
                     if (atualizarUrl) atualizarEnderecoURL('/horas', { data: dataHoras, hora: horaAtual });
@@ -995,6 +995,14 @@
             const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
             const dd = String(dt.getUTCDate()).padStart(2, '0');
             return `${yyyy}-${mm}-${dd}`;
+        }
+        function obterDataHojeHoras() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const hojeISO = `${yyyy}-${mm}-${dd}`;
+            return (hojeISO >= '2026-12-01' && hojeISO <= '2027-12-31') ? hojeISO : '2026-12-01';
         }
         function setTodaySanto(atualizarUrl = true) {
             const today = new Date();
@@ -1125,13 +1133,13 @@
                 document.getElementById('evangelho-texto').innerHTML = '<p class="loading-text">Erro ao carregar o Evangelho do Dia.</p>';
             }
         }
-        function irPara2027Horas(atualizarUrl = true) {
-            document.getElementById('date-horas').value = '2027-01-01';
+        function setTodayHoras(atualizarUrl = true) {
+            document.getElementById('date-horas').value = obterDataHojeHoras();
             fetchHorasFromSupabase(atualizarUrl);
         }
         function navegarHoras(deltaDias) {
             const inputData = document.getElementById('date-horas');
-            const atual = inputData.value || '2027-01-01';
+            const atual = inputData.value || obterDataHojeHoras();
             const proxima = deslocarDataISO(atual, deltaDias);
             inputData.value = proxima;
             fetchHorasFromSupabase(true);
@@ -1141,7 +1149,7 @@
             return `<div class="oficio-bloco"><div class="oficio-parte-titulo">${titulo}</div><div>${html}</div></div>`;
         }
         async function fetchHorasFromSupabase(atualizarUrl = true) {
-            const dateInput = document.getElementById('date-horas').value || '2027-01-01';
+            const dateInput = document.getElementById('date-horas').value || obterDataHojeHoras();
             const horaSlug = document.getElementById('hora-select').value || 'oficio-leituras';
             const nomeHora = NOMES_HORAS[horaSlug] || 'Ofício das Leituras';
             if (atualizarUrl && secaoAtivaAtual === 'horas') {
@@ -1349,12 +1357,12 @@
             if (dataParam) {
                 document.getElementById('date-santo').value = dataParam;
                 document.getElementById('date-evangelho').value = dataParam;
-                if (dataParam.startsWith('2027-')) {
+                if (dataParam >= '2026-12-01' && dataParam <= '2027-12-31') {
                     document.getElementById('date-horas').value = dataParam;
                 }
             }
             if (!document.getElementById('date-horas').value) {
-                document.getElementById('date-horas').value = '2027-01-01';
+                document.getElementById('date-horas').value = obterDataHojeHoras();
             }
             const horaParam = params.get('hora');
             if (horaParam && NOMES_HORAS[horaParam]) {
