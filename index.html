@@ -712,7 +712,7 @@
                 <button type="button" class="mini-action-btn" onclick="setTodaySanto(true)">Hoje</button>
             </div>
             <div class="dock-selectors" id="dock-selectors-evangelho" style="display:none;">
-                <input type="date" id="date-evangelho" aria-label="Data do Evangelho" onchange="fetchEvangelhoFromSupabase(true)">
+                <input type="date" id="date-evangelho" min="2026-12-01" max="2027-12-31" aria-label="Data do Evangelho" onchange="fetchEvangelhoFromSupabase(true)">
                 <button type="button" class="mini-action-btn" onclick="setTodayEvangelho(true)">Hoje</button>
             </div>
             <div class="dock-selectors" id="dock-selectors-horas" style="display:none;">
@@ -767,6 +767,8 @@
     <script>
         const SUPABASE_URL = 'https://mvjezxxrjgmxnfhjbxno.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12amV6eHhyamdteG5maGpieG5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2OTQ3OTgsImV4cCI6MjEwODI3MDc5OH0.7Xdz_nLejoPJV-6pZHX6Q3DgtAu-_076M8WbG0CjFQ4';
+        const DATA_MIN_LITURGIA = '2026-12-01';
+        const DATA_MAX_LITURGIA = '2027-12-31';
         let secaoAtivaAtual = 'escritura';
         let escrituraCarregada = false;
         const MESES_EXTENSO = {
@@ -996,13 +998,17 @@
             const dd = String(dt.getUTCDate()).padStart(2, '0');
             return `${yyyy}-${mm}-${dd}`;
         }
-        function obterDataHojeHoras() {
+        function normalizarDataLiturgia(dataISO) {
+            if (!dataISO || dataISO < DATA_MIN_LITURGIA) return DATA_MIN_LITURGIA;
+            if (dataISO > DATA_MAX_LITURGIA) return DATA_MAX_LITURGIA;
+            return dataISO;
+        }
+        function obterDataHojeLiturgia() {
             const today = new Date();
             const yyyy = today.getFullYear();
             const mm = String(today.getMonth() + 1).padStart(2, '0');
             const dd = String(today.getDate()).padStart(2, '0');
-            const hojeISO = `${yyyy}-${mm}-${dd}`;
-            return (hojeISO >= '2026-12-01' && hojeISO <= '2027-12-31') ? hojeISO : '2026-12-01';
+            return normalizarDataLiturgia(`${yyyy}-${mm}-${dd}`);
         }
         function setTodaySanto(atualizarUrl = true) {
             const today = new Date();
@@ -1067,21 +1073,21 @@
             }
         }
         function setTodayEvangelho(atualizarUrl = true) {
-            const today = new Date();
-            const yyyy = today.getFullYear();
-            const mm = String(today.getMonth() + 1).padStart(2, '0');
-            const dd = String(today.getDate()).padStart(2, '0');
-            document.getElementById('date-evangelho').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('date-evangelho').value = obterDataHojeLiturgia();
             fetchEvangelhoFromSupabase(atualizarUrl);
         }
         function navegarEvangelho(deltaDias) {
             const inputData = document.getElementById('date-evangelho');
-            inputData.value = deslocarDataISO(inputData.value, deltaDias);
+            const atual = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            const proxima = deslocarDataISO(atual, deltaDias);
+            if (proxima < DATA_MIN_LITURGIA || proxima > DATA_MAX_LITURGIA) return;
+            inputData.value = proxima;
             fetchEvangelhoFromSupabase(true);
         }
         async function fetchEvangelhoFromSupabase(atualizarUrl = true) {
-            const dateInput = document.getElementById('date-evangelho').value;
-            if (!dateInput) return;
+            const inputData = document.getElementById('date-evangelho');
+            const dateInput = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            inputData.value = dateInput;
             if (atualizarUrl && secaoAtivaAtual === 'evangelho') {
                 atualizarEnderecoURL('/evangelho', { data: dateInput });
             }
@@ -1134,13 +1140,14 @@
             }
         }
         function setTodayHoras(atualizarUrl = true) {
-            document.getElementById('date-horas').value = obterDataHojeHoras();
+            document.getElementById('date-horas').value = obterDataHojeLiturgia();
             fetchHorasFromSupabase(atualizarUrl);
         }
         function navegarHoras(deltaDias) {
             const inputData = document.getElementById('date-horas');
-            const atual = inputData.value || obterDataHojeHoras();
+            const atual = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
             const proxima = deslocarDataISO(atual, deltaDias);
+            if (proxima < DATA_MIN_LITURGIA || proxima > DATA_MAX_LITURGIA) return;
             inputData.value = proxima;
             fetchHorasFromSupabase(true);
         }
@@ -1149,7 +1156,9 @@
             return `<div class="oficio-bloco"><div class="oficio-parte-titulo">${titulo}</div><div>${html}</div></div>`;
         }
         async function fetchHorasFromSupabase(atualizarUrl = true) {
-            const dateInput = document.getElementById('date-horas').value || obterDataHojeHoras();
+            const inputData = document.getElementById('date-horas');
+            const dateInput = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            inputData.value = dateInput;
             const horaSlug = document.getElementById('hora-select').value || 'oficio-leituras';
             const nomeHora = NOMES_HORAS[horaSlug] || 'Ofício das Leituras';
             if (atualizarUrl && secaoAtivaAtual === 'horas') {
@@ -1356,13 +1365,15 @@
             const dataParam = params.get('data');
             if (dataParam) {
                 document.getElementById('date-santo').value = dataParam;
-                document.getElementById('date-evangelho').value = dataParam;
-                if (dataParam >= '2026-12-01' && dataParam <= '2027-12-31') {
-                    document.getElementById('date-horas').value = dataParam;
-                }
+                const dataLiturgiaParam = normalizarDataLiturgia(dataParam);
+                document.getElementById('date-evangelho').value = dataLiturgiaParam;
+                document.getElementById('date-horas').value = dataLiturgiaParam;
+            }
+            if (!document.getElementById('date-evangelho').value) {
+                document.getElementById('date-evangelho').value = obterDataHojeLiturgia();
             }
             if (!document.getElementById('date-horas').value) {
-                document.getElementById('date-horas').value = obterDataHojeHoras();
+                document.getElementById('date-horas').value = obterDataHojeLiturgia();
             }
             const horaParam = params.get('hora');
             if (horaParam && NOMES_HORAS[horaParam]) {
