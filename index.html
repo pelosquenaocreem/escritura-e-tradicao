@@ -16,6 +16,7 @@
             --border-subtle: #E6E6E6;
             --border-strong: #CCCCCC;
             --accent-black: #141414;
+            --accent-rose: #EABAB3;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +27,7 @@
             font-family: 'Lora', Georgia, serif;
             font-weight: 400;
             line-height: 1.85;
-            padding: 16px 20px 150px 20px;
+            padding: 18px 20px 150px 20px;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -39,39 +40,36 @@
             margin: 0 auto;
         }
 
-        /* CABEÇALHO MINIMALISTA COM LOGO À ESQUERDA */
+        /* CABEÇALHO EDITORIAL ALINHADO À ESQUERDA */
         header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 8px 0 16px;
-            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 0 22px;
             margin-bottom: 32px;
         }
 
-        .brand-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
+        .brand-lockup {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         .site-logo {
             display: block;
-            width: 84px;
+            width: 78px;
             height: auto;
             object-fit: contain;
-            flex-shrink: 0;
+            margin-bottom: 10px;
         }
 
-        .subtitle {
-            font-family: 'Lora', Georgia, serif;
-            font-style: italic;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.35;
-            text-align: right;
+        .brand-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            line-height: 1.2;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--accent-rose);
         }
 
         /* ÁREA PRINCIPAL DE LEITURA */
@@ -321,7 +319,7 @@
             border: 1px solid var(--border-subtle);
             border-bottom: none;
             border-radius: 10px 10px 0 0;
-            padding: 4px 16px;
+            padding: 4px 18px;
             font-family: 'Inter', sans-serif;
             font-size: 0.75rem;
             font-weight: 500;
@@ -633,9 +631,9 @@
 
         @media (max-width: 520px) {
             body { padding: 14px 14px 150px 14px; }
-            header { gap: 10px; margin-bottom: 24px; }
-            .site-logo { width: 68px; }
-            .subtitle { font-size: 0.8rem; }
+            header { padding-bottom: 16px; margin-bottom: 24px; }
+            .site-logo { width: 64px; margin-bottom: 8px; }
+            .brand-name { font-size: 0.72rem; letter-spacing: 0.14em; padding-bottom: 8px; }
             .accordion-content { padding: 14px 16px 20px 16px; }
             .dock-btn { font-size: 0.65rem; padding: 6px 2px; }
         }
@@ -644,10 +642,10 @@
 <body>
     <div class="container">
         <header>
-            <div class="brand-left">
-                <img src="logo-escritura-e-tradicao-fundo-branco.png" alt="Escritura & Tradição" class="site-logo">
+            <div class="brand-lockup">
+                <img src="logo-escritura-e-tradicao-fundo-branco.png" alt="Escritura e Tradição" class="site-logo">
+                <div class="brand-name">ESCRITURA E TRADIÇÃO</div>
             </div>
-            <div class="subtitle">O Pão da Palavra e a Vida dos Santos</div>
         </header>
 
         <!-- SEÇÃO 1: SAGRADA ESCRITURA -->
@@ -768,7 +766,7 @@
 
     <!-- BARRA INFERIOR FIXA -->
     <div class="bottom-dock-wrap">
-        <button type="button" class="dock-toggle-pill" id="btn-toggle-dock" onclick="toggleDock()">∨ Menu</button>
+        <button type="button" class="dock-toggle-pill" id="btn-toggle-dock" onclick="toggleDock()">Menu</button>
         <div class="bottom-dock" id="bottom-dock">
             <div class="dock-selectors" id="dock-selectors-escritura">
                 <select id="book-select" aria-label="Livro" onchange="updateChapterOptions(1, true)">
@@ -960,9 +958,7 @@
             setTimeout(() => el.classList.remove('visivel'), 2500);
         }
         function toggleDock() {
-            const escondido = document.body.classList.toggle('dock-hidden');
-            const btn = document.getElementById('btn-toggle-dock');
-            btn.textContent = escondido ? '∧ Menu' : '∨ Menu';
+            document.body.classList.toggle('dock-hidden');
         }
         function navegarAtual(delta) {
             if (secaoAtivaAtual === 'santo') navegarSanto(delta);
