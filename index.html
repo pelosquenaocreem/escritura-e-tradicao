@@ -43,15 +43,16 @@
         }
         .brand-lockup {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            flex-direction: row;
+            align-items: center;
+            gap: 16px;
         }
         .site-logo {
             display: block;
-            width: 112px;
+            width: 64px;
             height: auto;
             object-fit: contain;
-            margin-bottom: 24px;
+            flex-shrink: 0;
         }
         .brand-name {
             font-family: 'Cinzel', serif;
@@ -559,8 +560,9 @@
         @media (max-width: 520px) {
             body { padding: 20px 14px 150px 14px; font-size: 0.98rem; }
             header { padding: 10px 0 16px; border-bottom-width: 3px; margin-bottom: 28px; }
-            .site-logo { width: 92px; margin-bottom: 18px; }
-            .brand-name { font-size: 1rem; letter-spacing: 0.12em; }
+            .brand-lockup { gap: 12px; }
+            .site-logo { width: 52px; }
+            .brand-name { font-size: 0.96rem; letter-spacing: 0.11em; }
             .section-title { font-size: 1.18rem; }
             .main-text { font-size: 0.98rem; }
             .accordion-content { padding: 14px 16px 20px 16px; }
