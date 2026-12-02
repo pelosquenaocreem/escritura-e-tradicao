@@ -26,7 +26,7 @@
             font-family: 'Lora', Georgia, serif;
             font-weight: 400;
             line-height: 1.85;
-            padding: 20px 20px 140px 20px;
+            padding: 16px 20px 150px 20px;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -39,28 +39,39 @@
             margin: 0 auto;
         }
 
-        /* CABEÇALHO MINIMALISTA COM LOGO */
+        /* CABEÇALHO MINIMALISTA COM LOGO À ESQUERDA */
         header {
-            text-align: center;
-            padding: 12px 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 6px 0 14px;
             border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 36px;
+            margin-bottom: 32px;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
         }
 
         .site-logo {
             display: block;
-            margin: 0 auto;
-            max-width: 240px;
-            width: 100%;
-            height: auto;
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
         .subtitle {
             font-family: 'Lora', Georgia, serif;
             font-style: italic;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
-            margin-top: 8px;
+            line-height: 1.35;
+            text-align: right;
         }
 
         /* ÁREA PRINCIPAL DE LEITURA */
@@ -621,8 +632,10 @@
         body.modo-leitura .titulo-secao-leitura { display: block; }
 
         @media (max-width: 520px) {
-            body { padding: 14px 14px 140px 14px; }
-            .site-logo { max-width: 190px; }
+            body { padding: 14px 14px 150px 14px; }
+            header { gap: 10px; margin-bottom: 24px; }
+            .site-logo { width: 40px; height: 40px; }
+            .subtitle { font-size: 0.8rem; }
             .accordion-content { padding: 14px 16px 20px 16px; }
             .dock-btn { font-size: 0.65rem; padding: 6px 2px; }
         }
@@ -631,7 +644,9 @@
 <body>
     <div class="container">
         <header>
-            <img src="logo-escritura-e-tradicao-fundo-branco.png" alt="Escritura & Tradição" class="site-logo">
+            <div class="brand-left">
+                <img src="logo-escritura-e-tradicao-fundo-branco.png" alt="Escritura & Tradição" class="site-logo">
+            </div>
             <div class="subtitle">O Pão da Palavra e a Vida dos Santos</div>
         </header>
 
