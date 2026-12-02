@@ -1,18 +1,1445 @@
-<script>
-  (function () {
-    if (document.getElementById("contato-escritura-tradicao")) return;
-
-    const box = document.createElement("div");
-    box.id = "contato-escritura-tradicao";
-    box.style.cssText =
-      "max-width:720px;margin:32px auto 96px;padding:14px 18px;border-top:1px solid #e5ddd5;text-align:center;font-size:14px;color:inherit;";
-
-    box.innerHTML =
-      '<a href="mailto:escrituraetradicao@gmail.com?subject=Contato%20%E2%80%94%20Escritura%20%26%20Tradi%C3%A7%C3%A3o" ' +
-      'style="display:inline-block;padding:8px 14px;border:1px solid #d0c7be;border-radius:6px;text-decoration:none;color:inherit;font-weight:500;">' +
-      "Contato / Reportar erro</a>" +
-      '<div style="margin-top:6px;font-size:12px;opacity:0.8;">escrituraetradicao@gmail.com</div>';
-
-    document.body.appendChild(box);
-  })();
-</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escritura & Tradição — Bíblia, Santo e Liturgia das Horas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #FFFFFF;
+            --bg-surface: #FAFAFA;
+            --bg-hover: #F2F2F2;
+            --text-primary: #141414;
+            --text-secondary: #595959;
+            --text-muted: #8C8C8C;
+            --border-subtle: #E6E6E6;
+            --border-strong: #CCCCCC;
+            --accent-black: #141414;
+            --accent-rose: #EABAB3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.8;
+            padding: 28px 20px 150px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.dock-hidden {
+            padding-bottom: 72px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        /* CABEÇALHO EDITORIAL COM ESCALA EQUILIBRADA */
+        header {
+            padding: 16px 0 20px;
+            border-bottom: 3.5px solid var(--accent-rose);
+            margin-bottom: 38px;
+        }
+        .brand-lockup {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .site-logo {
+            display: block;
+            width: 112px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 24px;
+        }
+        .brand-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        /* ÁREA PRINCIPAL DE LEITURA */
+        .content-card {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 44px;
+        }
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1.35;
+            margin-bottom: 24px;
+        }
+        .evangelho-cabecalho {
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+        .evangelho-tempo {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 6px;
+        }
+        .evangelho-festa {
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.45;
+            margin-bottom: 6px;
+        }
+        .evangelho-ref {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+        }
+        .evangelho-separador {
+            border: 0;
+            border-top: 1px solid var(--border-subtle);
+            margin: 32px 0;
+        }
+        .homilia-autor {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .homilia-fonte {
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+        .oficio-bloco {
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .oficio-bloco:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .oficio-parte-titulo {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+        /* MOLDURA DE IMAGEM EDITORIAL */
+        .sacred-image-frame {
+            display: flex;
+            flex-direction: column;
+            max-width: 340px;
+            width: 100%;
+            margin: 0 auto 30px auto;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+        }
+        .sacred-image-box {
+            width: 100%;
+            max-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+        }
+        .sacred-image-box img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+        }
+        .sacred-caption {
+            background-color: var(--bg-page);
+            color: var(--text-secondary);
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            padding: 10px 14px;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .main-text {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.04rem;
+            line-height: 1.8;
+            text-align: left;
+            color: var(--text-primary);
+        }
+        .main-text p { margin-bottom: 14px; }
+        /* SEÇÃO SECUNDÁRIA (COMENTÁRIOS / VIRTUDE) */
+        .accordion-section {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .accordion-header {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 18px 20px 0 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-align: center;
+        }
+        .accordion-content { padding: 16px 24px 24px 24px; }
+        .tabs-nav {
+            display: flex;
+            gap: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 22px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 10px 4px;
+            margin-bottom: -1px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+        .tab-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-black);
+            font-weight: 600;
+        }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .secondary-text {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+        .secondary-text p { margin-bottom: 14px; }
+        .loading-text {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-muted);
+            padding: 24px;
+        }
+        .app-view { display: none; }
+        .app-view.active { display: block; }
+        /* BARRA INFERIOR FIXA MINIMALISTA */
+        .bottom-dock-wrap {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+        .dock-toggle-pill {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            padding: 4px 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .dock-toggle-pill:hover {
+            color: var(--text-primary);
+        }
+        .bottom-dock {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border-subtle);
+            border-left: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+            border-radius: 14px 14px 0 0;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.05);
+            padding: 12px 14px 14px 14px;
+        }
+        body.dock-hidden .bottom-dock {
+            display: none;
+        }
+        .dock-selectors {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        select, input[type="date"] {
+            padding: 6px 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-page);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            border-radius: 6px;
+            max-width: 100%;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        select:focus, input[type="date"]:focus {
+            border-color: var(--accent-black);
+        }
+        .dock-main-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            align-items: stretch;
+        }
+        .dock-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 7px 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            line-height: 1.1;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .dock-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        .dock-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .dock-btn.active {
+            background: var(--accent-black);
+            color: #FFFFFF;
+        }
+        .dock-sub-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+        .mini-action-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mini-action-btn:hover,
+        .mini-action-btn.active {
+            border-color: var(--accent-black);
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+        /* BOTÃO E MODAL DE APOIO PIX */
+        .btn-apoiar-pix {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-apoiar-pix:hover {
+            background: var(--accent-black);
+            color: #FFFFFF;
+            border-color: var(--accent-black);
+        }
+        .modal-apoio-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-apoio-overlay.ativo {
+            display: flex;
+        }
+        .modal-apoio-card {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            font-family: 'Lora', Georgia, serif;
+            text-align: center;
+        }
+        .modal-apoio-card h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .modal-apoio-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .modal-apoio-fechar {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .modal-apoio-fechar:hover {
+            color: var(--text-primary);
+        }
+        .pix-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        #chave-pix-texto {
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            user-select: all;
+        }
+        #btn-copiar-pix {
+            padding: 7px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background-color: var(--accent-black);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #btn-copiar-pix:hover {
+            opacity: 0.85;
+        }
+        .pix-feedback {
+            display: block;
+            margin-top: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .pix-feedback.visivel {
+            opacity: 1;
+        }
+        /* MODO LEITURA LIMPO */
+        body.modo-leitura {
+            background-color: #FFFFFF;
+            color: #000000;
+            padding-bottom: 64px;
+        }
+        body.modo-leitura header,
+        body.modo-leitura .tabs-nav,
+        body.modo-leitura .accordion-header {
+            display: none;
+        }
+        body.modo-leitura .content-card,
+        body.modo-leitura .accordion-section {
+            border: none;
+            box-shadow: none;
+            background: transparent;
+            padding: 8px 0;
+        }
+        body.modo-leitura .tab-pane {
+            display: block !important;
+            margin-bottom: 36px;
+        }
+        .titulo-secao-leitura {
+            display: none;
+            font-family: 'Cinzel', serif;
+            color: #000000;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            margin-top: 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 8px;
+        }
+        body.modo-leitura .titulo-secao-leitura { display: block; }
+        @media (max-width: 520px) {
+            body { padding: 20px 14px 150px 14px; font-size: 0.98rem; }
+            header { padding: 10px 0 16px; border-bottom-width: 3px; margin-bottom: 28px; }
+            .site-logo { width: 92px; margin-bottom: 18px; }
+            .brand-name { font-size: 1rem; letter-spacing: 0.12em; }
+            .section-title { font-size: 1.18rem; }
+            .main-text { font-size: 0.98rem; }
+            .accordion-content { padding: 14px 16px 20px 16px; }
+            .dock-btn { font-size: 0.65rem; padding: 6px 2px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-lockup">
+                <img src="logo-escritura-e-tradicao-fundo-branco.png" alt="Escritura e Tradição" class="site-logo">
+                <div class="brand-name">ESCRITURA E TRADIÇÃO</div>
+            </div>
+        </header>
+        <!-- SEÇÃO 1: SAGRADA ESCRITURA -->
+        <div id="app-escritura" class="app-view">
+            <main>
+                <article class="content-card">
+                    <h2 class="section-title" id="display-title">Carregando...</h2>
+                    <div class="sacred-image-frame" id="image-frame" style="display:none;">
+                        <div class="sacred-image-box">
+                            <img id="display-image" src="" alt="Arte Sagrada" onerror="this.parentElement.parentElement.style.display='none';">
+                        </div>
+                        <div class="sacred-caption" id="display-image-caption" style="display:none;"></div>
+                    </div>
+                    <div class="main-text" id="display-text">
+                        <p class="loading-text">Carregando capítulo...</p>
+                    </div>
+                </article>
+                <section class="accordion-section">
+                    <div class="accordion-header">COMENTÁRIO & REFLEXÃO</div>
+                    <div class="accordion-content">
+                        <div class="tabs-nav">
+                            <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-comentario', 'escritura')">Comentário Teológico</button>
+                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-geografia', 'escritura')">Notas & Geografia</button>
+                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-reflexao', 'escritura')">Exame & Reflexão</button>
+                        </div>
+                        <div id="tab-comentario" class="tab-pane active escritura-tab">
+                            <h3 class="titulo-secao-leitura">Comentário Teológico</h3>
+                            <div class="secondary-text" id="text-comentario">Carregando...</div>
+                        </div>
+                        <div id="tab-geografia" class="tab-pane escritura-tab">
+                            <h3 class="titulo-secao-leitura">Notas & Geografia</h3>
+                            <div class="secondary-text" id="text-geografia">Carregando...</div>
+                        </div>
+                        <div id="tab-reflexao" class="tab-pane escritura-tab">
+                            <h3 class="titulo-secao-leitura">Exame & Reflexão</h3>
+                            <div class="secondary-text" id="text-reflexao">Carregando...</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- SEÇÃO 2: SANTO DO DIA -->
+        <div id="app-santo" class="app-view">
+            <main>
+                <article class="content-card">
+                    <h2 class="section-title" id="santo-title">Carregando Santo...</h2>
+                    <div class="sacred-image-frame" id="santo-image-frame" style="display:none;">
+                        <div class="sacred-image-box">
+                            <img id="santo-display-image" src="" alt="Arte do Santo" onerror="this.parentElement.parentElement.style.display='none';">
+                        </div>
+                        <div class="sacred-caption" id="santo-image-caption"></div>
+                    </div>
+                    <div class="main-text" id="santo-historia">
+                        <p class="loading-text">Buscando a história do santo...</p>
+                    </div>
+                </article>
+                <section class="accordion-section">
+                    <div class="accordion-header">VIRTUDE & ORAÇÃO</div>
+                    <div class="accordion-content">
+                        <div class="tabs-nav">
+                            <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-virtude', 'santo')">Reflexão da Virtude</button>
+                            <button type="button" class="tab-btn" onclick="openTab(event, 'tab-oracao', 'santo')">Oração Litúrgica</button>
+                        </div>
+                        <div id="tab-virtude" class="tab-pane active santo-tab">
+                            <h3 class="titulo-secao-leitura">Virtude</h3>
+                            <div class="secondary-text" id="santo-virtude">Carregando virtude...</div>
+                        </div>
+                        <div id="tab-oracao" class="tab-pane santo-tab">
+                            <h3 class="titulo-secao-leitura">Oração</h3>
+                            <div class="secondary-text" id="santo-oracao">Carregando oração...</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- SEÇÃO 3: EVANGELHO DO DIA -->
+        <div id="app-evangelho" class="app-view">
+            <main>
+                <article class="content-card">
+                    <h2 class="section-title" id="evangelho-title">Evangelho do Dia</h2>
+                    <div class="main-text" id="evangelho-texto">
+                        <p class="loading-text">Carregando Evangelho do Dia...</p>
+                    </div>
+                </article>
+            </main>
+        </div>
+        <!-- SEÇÃO 4: LITURGIA DAS HORAS -->
+        <div id="app-horas" class="app-view">
+            <main>
+                <article class="content-card">
+                    <h2 class="section-title" id="horas-title">Liturgia das Horas</h2>
+                    <div class="main-text" id="horas-texto">
+                        <p class="loading-text">Carregando Liturgia das Horas...</p>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </div>
+    <!-- MODAL PIX -->
+    <div id="modal-apoio-pix" class="modal-apoio-overlay" onclick="fecharModalApoio()">
+        <div class="modal-apoio-card" onclick="event.stopPropagation()">
+            <button type="button" class="modal-apoio-fechar" onclick="fecharModalApoio()" aria-label="Fechar">&times;</button>
+            <h2>Apoiar o projeto</h2>
+            <p>
+                Contribuição única e de valor livre via Pix, sem mensalidade. Copie a chave abaixo e escolha o valor que desejar no seu banco:
+            </p>
+            <div class="pix-box">
+                <span id="chave-pix-texto">01458949320</span>
+                <button type="button" id="btn-copiar-pix" onclick="copiarChavePix()">Copiar chave</button>
+            </div>
+            <small id="pix-feedback" class="pix-feedback">Chave Pix copiada!</small>
+        </div>
+    </div>
+    <!-- BARRA INFERIOR FIXA -->
+    <div class="bottom-dock-wrap">
+        <button type="button" class="dock-toggle-pill" id="btn-toggle-dock" onclick="toggleDock()">Menu</button>
+        <div class="bottom-dock" id="bottom-dock">
+            <div class="dock-selectors" id="dock-selectors-escritura">
+                <select id="book-select" aria-label="Livro" onchange="updateChapterOptions(1, true)">
+                    <option value="genesis">Gênesis</option>
+                    <option value="exodo">Êxodo</option>
+                    <option value="levitico">Levítico</option>
+                    <option value="numeros">Números</option>
+                    <option value="deuteronomio">Deuteronômio</option>
+                    <option value="josue">Josué</option>
+                    <option value="juizes">Juízes</option>
+                    <option value="rute">Rute</option>
+                    <option value="1samuel">1 Samuel</option>
+                    <option value="2samuel">2 Samuel</option>
+                    <option value="1reis">1 Reis</option>
+                    <option value="2reis">2 Reis</option>
+                    <option value="1cronicas">1 Crônicas</option>
+                    <option value="2cronicas">2 Crônicas</option>
+                    <option value="esdras">Esdras</option>
+                    <option value="neemias">Neemias</option>
+                    <option value="tobias">Tobias</option>
+                    <option value="judite">Judite</option>
+                    <option value="ester">Ester</option>
+                    <option value="1macabeus">1 Macabeus</option>
+                    <option value="2macabeus">2 Macabeus</option>
+                    <option value="jo">Jó</option>
+                    <option value="salmos">Salmos</option>
+                    <option value="proverbios">Provérbios</option>
+                    <option value="eclesiastes">Eclesiastes</option>
+                    <option value="canticos">Cântico dos Cânticos</option>
+                    <option value="sabedoria">Sabedoria</option>
+                    <option value="eclesiastico">Eclesiástico</option>
+                    <option value="isaias">Isaías</option>
+                    <option value="jeremias">Jeremias</option>
+                    <option value="lamentacoes">Lamentações</option>
+                    <option value="baruc">Baruc</option>
+                    <option value="ezequiel">Ezequiel</option>
+                    <option value="daniel">Daniel</option>
+                    <option value="oseias">Oseias</option>
+                    <option value="joel">Joel</option>
+                    <option value="amos">Amós</option>
+                    <option value="abdias">Abdias</option>
+                    <option value="jonas">Jonas</option>
+                    <option value="miqueias">Miqueias</option>
+                    <option value="naum">Naum</option>
+                    <option value="habacuc">Habacuc</option>
+                    <option value="sofonias">Sofonias</option>
+                    <option value="ageu">Ageu</option>
+                    <option value="zacarias">Zacarias</option>
+                    <option value="malaquias">Malaquias</option>
+                    <option value="mateus">Mateus</option>
+                    <option value="marcos">Marcos</option>
+                    <option value="lucas">Lucas</option>
+                    <option value="joao">João</option>
+                    <option value="atos">Atos dos Apóstolos</option>
+                    <option value="romanos">Romanos</option>
+                    <option value="1corintios">1 Coríntios</option>
+                    <option value="2corintios">2 Coríntios</option>
+                    <option value="galatas">Gálatas</option>
+                    <option value="efesios">Efésios</option>
+                    <option value="filipenses">Filipenses</option>
+                    <option value="colossenses">Colossenses</option>
+                    <option value="1tessalonicenses">1 Tessalonicenses</option>
+                    <option value="2tessalonicenses">2 Tessalonicenses</option>
+                    <option value="1timoteo">1 Timóteo</option>
+                    <option value="2timoteo">2 Timóteo</option>
+                    <option value="tito">Tito</option>
+                    <option value="filemon">Filemón</option>
+                    <option value="hebreus">Hebreus</option>
+                    <option value="tiago">Tiago</option>
+                    <option value="1pedro">1 Pedro</option>
+                    <option value="2pedro">2 Pedro</option>
+                    <option value="1joao">1 João</option>
+                    <option value="2joao">2 João</option>
+                    <option value="3joao">3 João</option>
+                    <option value="judas">Judas</option>
+                    <option value="apocalipse">Apocalipse</option>
+                </select>
+                <select id="chapter-select" aria-label="Capítulo" onchange="fetchChapterFromSupabase(true)"></select>
+            </div>
+            <div class="dock-selectors" id="dock-selectors-santo" style="display:none;">
+                <input type="date" id="date-santo" aria-label="Data do Santo" onchange="fetchSantoFromSupabase(true)">
+                <button type="button" class="mini-action-btn" onclick="setTodaySanto(true)">Hoje</button>
+            </div>
+            <div class="dock-selectors" id="dock-selectors-evangelho" style="display:none;">
+                <input type="date" id="date-evangelho" min="2026-12-01" max="2027-12-31" aria-label="Data do Evangelho" onchange="fetchEvangelhoFromSupabase(true)">
+                <button type="button" class="mini-action-btn" onclick="setTodayEvangelho(true)">Hoje</button>
+            </div>
+            <div class="dock-selectors" id="dock-selectors-horas" style="display:none;">
+                <input type="date" id="date-horas" min="2026-12-01" max="2027-12-31" aria-label="Data da Liturgia das Horas" onchange="fetchHorasFromSupabase(true)">
+                <select id="hora-select" aria-label="Hora canônica" onchange="fetchHorasFromSupabase(true)">
+                    <option value="oficio-leituras">Ofício das Leituras</option>
+                    <option value="laudes">Laudes</option>
+                    <option value="hora-media">Hora Média</option>
+                    <option value="terca">Terça</option>
+                    <option value="sexta">Sexta</option>
+                    <option value="noa">Noa</option>
+                    <option value="vesperas">Vésperas</option>
+                    <option value="completas">Completas</option>
+                </select>
+                <button type="button" class="mini-action-btn" onclick="setTodayHoras(true)">Hoje</button>
+            </div>
+            <div class="dock-main-row">
+                <button type="button" class="dock-btn" onclick="navegarAtual(-1)" title="Anterior">
+                    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span>Anterior</span>
+                </button>
+                <button type="button" class="dock-btn" id="btn-nav-escritura" onclick="switchApp('escritura')">
+                    <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span>Bíblia</span>
+                </button>
+                <button type="button" class="dock-btn" id="btn-nav-santo" onclick="switchApp('santo')">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M5 8h14"/></svg>
+                    <span>Santo</span>
+                </button>
+                <button type="button" class="dock-btn" id="btn-nav-evangelho" onclick="switchApp('evangelho')">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Evangelho</span>
+                </button>
+                <button type="button" class="dock-btn" id="btn-nav-horas" onclick="switchApp('horas')">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Horas</span>
+                </button>
+                <button type="button" class="dock-btn" onclick="navegarAtual(1)" title="Próximo">
+                    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                    <span>Próximo</span>
+                </button>
+            </div>
+            <div class="dock-sub-row">
+                <button type="button" class="mini-action-btn" onclick="mudarTamanhoLetra(-0.1)">A-</button>
+                <button type="button" class="mini-action-btn" onclick="mudarTamanhoLetra(0.1)">A+</button>
+                <button type="button" class="mini-action-btn" id="btn-leitura" onclick="toggleModoLeitura()">Modo Leitura</button>
+                <button type="button" class="mini-action-btn" id="btn-compartilhar" onclick="compartilharPagina()">Compartilhar</button>
+                <button type="button" class="btn-apoiar-pix" onclick="abrirModalApoio()">Apoiar o projeto</button>
+                <a class="mini-action-btn" href="mailto:escrituraetradicao@gmail.com?subject=Contato%20%E2%80%94%20Escritura%20%26%20Tradi%C3%A7%C3%A3o" title="Enviar e-mail para escrituraetradicao@gmail.com">Contato / Erro</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const SUPABASE_URL = 'https://mvjezxxrjgmxnfhjbxno.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12amV6eHhyamdteG5maGpieG5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2OTQ3OTgsImV4cCI6MjEwODI3MDc5OH0.7Xdz_nLejoPJV-6pZHX6Q3DgtAu-_076M8WbG0CjFQ4';
+        const DATA_MIN_LITURGIA = '2026-12-01';
+        const DATA_MAX_LITURGIA = '2027-12-31';
+        let secaoAtivaAtual = 'escritura';
+        let escrituraCarregada = false;
+        const MESES_EXTENSO = {
+            1: 'Janeiro', 2: 'Fevereiro', 3: 'Março', 4: 'Abril',
+            5: 'Maio', 6: 'Junho', 7: 'Julho', 8: 'Agosto',
+            9: 'Setembro', 10: 'Outubro', 11: 'Novembro', 12: 'Dezembro'
+        };
+        const DIAS_SEMANA_EXTENSO = {
+            0: 'Domingo', 1: 'Segunda-feira', 2: 'Terça-feira', 3: 'Quarta-feira',
+            4: 'Quinta-feira', 5: 'Sexta-feira', 6: 'Sábado'
+        };
+        const NOMES_HORAS = {
+            'oficio-leituras': 'Ofício das Leituras',
+            'laudes': 'Laudes',
+            'hora-media': 'Hora Média',
+            'terca': 'Terça',
+            'sexta': 'Sexta',
+            'noa': 'Noa',
+            'vesperas': 'Vésperas',
+            'completas': 'Completas'
+        };
+        function abrirModalApoio() {
+            document.getElementById('modal-apoio-pix').classList.add('ativo');
+        }
+        function fecharModalApoio() {
+            document.getElementById('modal-apoio-pix').classList.remove('ativo');
+        }
+        function copiarChavePix() {
+            const chave = '01458949320';
+            const feedback = document.getElementById('pix-feedback');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(chave).then(() => mostrarConfirmacaoPix(feedback));
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = chave;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                mostrarConfirmacaoPix(feedback);
+            }
+        }
+        function mostrarConfirmacaoPix(el) {
+            el.classList.add('visivel');
+            setTimeout(() => el.classList.remove('visivel'), 2500);
+        }
+        function toggleDock() {
+            document.body.classList.toggle('dock-hidden');
+        }
+        function navegarAtual(delta) {
+            if (secaoAtivaAtual === 'santo') navegarSanto(delta);
+            else if (secaoAtivaAtual === 'evangelho') navegarEvangelho(delta);
+            else if (secaoAtivaAtual === 'horas') navegarHoras(delta);
+            else navegarEscritura(delta);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function atualizarSeletoresDock() {
+            document.getElementById('dock-selectors-escritura').style.display = secaoAtivaAtual === 'escritura' ? 'flex' : 'none';
+            document.getElementById('dock-selectors-santo').style.display = secaoAtivaAtual === 'santo' ? 'flex' : 'none';
+            document.getElementById('dock-selectors-evangelho').style.display = secaoAtivaAtual === 'evangelho' ? 'flex' : 'none';
+            document.getElementById('dock-selectors-horas').style.display = secaoAtivaAtual === 'horas' ? 'flex' : 'none';
+        }
+        function normalizarTextoCaixa(texto) {
+            if (!texto) return '';
+            const limpo = texto.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+            if (!limpo) return '';
+            const minusculasIgnoradas = new Set([
+                'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'no', 'na', 'nos', 'nas',
+                'a', 'o', 'as', 'os', 'ao', 'aos', 'à', 'às', 'pelo', 'pela', 'pelos', 'pelas'
+            ]);
+            const palavras = limpo.toLowerCase().split(' ');
+            return palavras.map((palavra, idx) => {
+                if (/^\d+ª?$/.test(palavra)) return palavra;
+                const semPont = palavra.replace(/^[“"(«]+|[”")»,.;:!?]+$/g, '');
+                if (idx > 0 && minusculasIgnoradas.has(semPont)) return palavra;
+                return palavra.replace(/^([“"(«]*)([a-zà-ÿ])/, (_, abre, letra) => abre + letra.toUpperCase());
+            }).join(' ');
+        }
+        function formatarCabecalhoLiturgico(tempoBruto, ano, mes, dia) {
+            const dtUTC = new Date(Date.UTC(ano, mes - 1, dia));
+            const diaSemana = DIAS_SEMANA_EXTENSO[dtUTC.getUTCDay()] || '';
+            const nomeMes = MESES_EXTENSO[mes] || String(mes);
+            const linha1 = diaSemana ? `${dia} de ${nomeMes} de ${ano} · ${diaSemana}` : `${dia} de ${nomeMes} de ${ano}`;
+            const textoLimpo = (tempoBruto || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+            if (!textoLimpo) return { linha1, linha2: '' };
+            const matchCelebracao = textoLimpo.match(/((?:solenidade|festa|memória\s+obrigatória|memória\s+facultativa|memória)\s+(?:de|da|do|dos|das)\s+.+?)(?:\.|$)/i);
+            const matchSemana = textoLimpo.match(/(\d+[ªº]?\s*semana\s+do\s+tempo\s+comum|\d+[ªº]?\s*semana\s+do\s+advento|\d+[ªº]?\s*semana\s+da\s+quaresma|oitava\s+do\s+natal|oitava\s+da\s+páscoa)/i);
+            let linha2 = '';
+            if (matchCelebracao) {
+                linha2 = normalizarTextoCaixa(matchCelebracao[1].replace(/\.+$/, ''));
+            } else if (matchSemana) {
+                linha2 = normalizarTextoCaixa(matchSemana[1]);
+            } else {
+                const semData = textoLimpo
+                    .replace(new RegExp(`^${dia}\\s+de\\s+${nomeMes}\\s+de\\s+${ano}\\.?\\s*`, 'i'), '')
+                    .replace(new RegExp(`^${diaSemana}\\.?\\s*`, 'i'), '')
+                    .replace(/\.+$/, '')
+                    .trim();
+                if (semData) linha2 = normalizarTextoCaixa(semData);
+            }
+            return { linha1, linha2 };
+        }
+        function atualizarEnderecoURL(caminho, paramsObj = {}) {
+            const url = new URL(window.location.origin + caminho);
+            for (const [k, v] of Object.entries(paramsObj)) {
+                if (v) url.searchParams.set(k, v);
+            }
+            window.history.replaceState({}, '', url.pathname + url.search);
+        }
+        async function compartilharPagina() {
+            const dadosCompartilhamento = {
+                title: document.title,
+                text: `Confira no Escritura & Tradição: ${document.title}`,
+                url: window.location.href
+            };
+            if (navigator.share) {
+                try {
+                    await navigator.share(dadosCompartilhamento);
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const btn = document.getElementById('btn-compartilhar');
+                btn.textContent = 'Copiado!';
+                setTimeout(() => { btn.textContent = 'Compartilhar'; }, 2000);
+            });
+        }
+        function switchApp(appName, atualizarUrl = true) {
+            secaoAtivaAtual = appName;
+            document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.dock-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('app-' + appName).classList.add('active');
+            document.getElementById('btn-nav-' + appName).classList.add('active');
+            atualizarSeletoresDock();
+            if (appName === 'santo') {
+                document.title = 'Santo do Dia — Escritura & Tradição';
+                const dataAtual = document.getElementById('date-santo').value;
+                if (!dataAtual) {
+                    setTodaySanto(atualizarUrl);
+                } else {
+                    if (atualizarUrl) atualizarEnderecoURL('/santos', { data: dataAtual });
+                    fetchSantoFromSupabase(atualizarUrl);
+                }
+            } else if (appName === 'evangelho') {
+                document.title = 'Evangelho do Dia — Escritura & Tradição';
+                const dataEv = document.getElementById('date-evangelho').value;
+                if (!dataEv) {
+                    setTodayEvangelho(atualizarUrl);
+                } else {
+                    if (atualizarUrl) atualizarEnderecoURL('/evangelho', { data: dataEv });
+                    fetchEvangelhoFromSupabase(atualizarUrl);
+                }
+            } else if (appName === 'horas') {
+                document.title = 'Liturgia das Horas — Escritura & Tradição';
+                const dataHoras = document.getElementById('date-horas').value;
+                if (!dataHoras) {
+                    setTodayHoras(atualizarUrl);
+                } else {
+                    const horaAtual = document.getElementById('hora-select').value || 'oficio-leituras';
+                    if (atualizarUrl) atualizarEnderecoURL('/horas', { data: dataHoras, hora: horaAtual });
+                    fetchHorasFromSupabase(atualizarUrl);
+                }
+            } else {
+                const livro = document.getElementById('book-select').value;
+                const cap = document.getElementById('chapter-select').value || '1';
+                if (atualizarUrl) atualizarEnderecoURL('/escritura', { livro: livro, cap: cap });
+                if (!escrituraCarregada) {
+                    fetchChapterFromSupabase(atualizarUrl);
+                } else {
+                    const tituloAtual = document.getElementById('display-title').textContent;
+                    if (tituloAtual && tituloAtual !== 'Carregando...') {
+                        document.title = `${tituloAtual} — Escritura & Tradição`;
+                    }
+                }
+            }
+        }
+        let tamanhoFonteMain = 1.04;
+        let tamanhoFonteSecundaria = 1.0;
+        function mudarTamanhoLetra(delta) {
+            tamanhoFonteMain = Math.min(1.7, Math.max(0.88, tamanhoFonteMain + delta));
+            tamanhoFonteSecundaria = Math.min(1.55, Math.max(0.85, tamanhoFonteSecundaria + delta));
+            document.querySelectorAll('.main-text').forEach(el => el.style.fontSize = tamanhoFonteMain + 'rem');
+            document.querySelectorAll('.secondary-text').forEach(el => el.style.fontSize = tamanhoFonteSecundaria + 'rem');
+        }
+        let modoLeituraAtivo = false;
+        function toggleModoLeitura() {
+            modoLeituraAtivo = !modoLeituraAtivo;
+            const btn = document.getElementById('btn-leitura');
+            if (modoLeituraAtivo) {
+                document.body.classList.add('modo-leitura');
+                btn.classList.add('active');
+            } else {
+                document.body.classList.remove('modo-leitura');
+                btn.classList.remove('active');
+            }
+        }
+        function openTab(evt, tabId, context) {
+            const panes = document.getElementsByClassName(context + '-tab');
+            for (let i = 0; i < panes.length; i++) panes[i].classList.remove('active');
+            const buttons = evt.currentTarget.parentElement.getElementsByClassName('tab-btn');
+            for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+        function deslocarDataISO(dataISO, deltaDias) {
+            const partes = dataISO ? dataISO.split('-') : [];
+            let dt;
+            if (partes.length === 3) {
+                dt = new Date(Date.UTC(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, parseInt(partes[2], 10)));
+            } else {
+                const hoje = new Date();
+                dt = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()));
+            }
+            dt.setUTCDate(dt.getUTCDate() + deltaDias);
+            const yyyy = dt.getUTCFullYear();
+            const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+            const dd = String(dt.getUTCDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+        function normalizarDataLiturgia(dataISO) {
+            if (!dataISO || dataISO < DATA_MIN_LITURGIA) return DATA_MIN_LITURGIA;
+            if (dataISO > DATA_MAX_LITURGIA) return DATA_MAX_LITURGIA;
+            return dataISO;
+        }
+        function obterDataHojeLiturgia() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            return normalizarDataLiturgia(`${yyyy}-${mm}-${dd}`);
+        }
+        function setTodaySanto(atualizarUrl = true) {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('date-santo').value = `${yyyy}-${mm}-${dd}`;
+            fetchSantoFromSupabase(atualizarUrl);
+        }
+        function navegarSanto(deltaDias) {
+            const inputData = document.getElementById('date-santo');
+            inputData.value = deslocarDataISO(inputData.value, deltaDias);
+            fetchSantoFromSupabase(true);
+        }
+        async function fetchSantoFromSupabase(atualizarUrl = true) {
+            const dateInput = document.getElementById('date-santo').value;
+            if (!dateInput) return;
+            if (atualizarUrl && secaoAtivaAtual === 'santo') {
+                atualizarEnderecoURL('/santos', { data: dateInput });
+            }
+            const parts = dateInput.split('-');
+            const mes = parseInt(parts[1], 10);
+            const dia = parseInt(parts[2], 10);
+            document.getElementById('santo-title').textContent = 'Carregando...';
+            document.getElementById('santo-image-frame').style.display = 'none';
+            document.getElementById('santo-historia').innerHTML = '<p class="loading-text">Buscando a história...</p>';
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/santo_do_dia?mes=eq.${mes}&dia=eq.${dia}&select=*`, {
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                const data = await response.json();
+                if (data && data.length > 0 && data[0].nome_santo) {
+                    const santo = data[0];
+                    document.getElementById('santo-title').textContent = santo.nome_santo;
+                    if (secaoAtivaAtual === 'santo') {
+                        document.title = `${santo.nome_santo} — Escritura & Tradição`;
+                    }
+                    if (santo.imagem_url && santo.imagem_url.trim() !== "") {
+                        const primeiroItem = santo.imagem_url.split(',')[0].trim();
+                        const partesItem = primeiroItem.split('|');
+                        const url = partesItem[0].trim();
+                        let legendaBruta = partesItem[1] ? partesItem[1].trim() : santo.nome_santo.split(',')[0].split('(')[0].split(' e ')[0].trim();
+                        if (legendaBruta.includes('(') && !legendaBruta.includes(')')) {
+                            legendaBruta = legendaBruta.split('(')[0].trim();
+                        }
+                        document.getElementById('santo-display-image').src = url;
+                        document.getElementById('santo-image-caption').textContent = legendaBruta;
+                        document.getElementById('santo-image-frame').style.display = 'flex';
+                    }
+                    document.getElementById('santo-historia').innerHTML = santo.historia_completa || '<p class="loading-text">História em breve.</p>';
+                    document.getElementById('santo-virtude').innerHTML = santo.virtude_reflexao || '<p>Conteúdo em breve.</p>';
+                    document.getElementById('santo-oracao').innerHTML = santo.oracao || '<p>Conteúdo em breve.</p>';
+                } else {
+                    document.getElementById('santo-title').textContent = `Dia ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+                    document.getElementById('santo-historia').innerHTML = '<p class="loading-text">A história deste santo ainda não foi cadastrada.</p>';
+                    document.getElementById('santo-virtude').innerHTML = '<p>Conteúdo em breve.</p>';
+                    document.getElementById('santo-oracao').innerHTML = '<p>Conteúdo em breve.</p>';
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('santo-title').textContent = 'Erro de Conexão';
+            }
+        }
+        function setTodayEvangelho(atualizarUrl = true) {
+            document.getElementById('date-evangelho').value = obterDataHojeLiturgia();
+            fetchEvangelhoFromSupabase(atualizarUrl);
+        }
+        function navegarEvangelho(deltaDias) {
+            const inputData = document.getElementById('date-evangelho');
+            const atual = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            const proxima = deslocarDataISO(atual, deltaDias);
+            if (proxima < DATA_MIN_LITURGIA || proxima > DATA_MAX_LITURGIA) return;
+            inputData.value = proxima;
+            fetchEvangelhoFromSupabase(true);
+        }
+        async function fetchEvangelhoFromSupabase(atualizarUrl = true) {
+            const inputData = document.getElementById('date-evangelho');
+            const dateInput = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            inputData.value = dateInput;
+            if (atualizarUrl && secaoAtivaAtual === 'evangelho') {
+                atualizarEnderecoURL('/evangelho', { data: dateInput });
+            }
+            const parts = dateInput.split('-');
+            const ano = parseInt(parts[0], 10);
+            const mes = parseInt(parts[1], 10);
+            const dia = parseInt(parts[2], 10);
+            const dataFormatada = `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
+            document.getElementById('evangelho-title').textContent = 'Evangelho do Dia';
+            document.getElementById('evangelho-texto').innerHTML = '<p class="loading-text">Buscando Evangelho e Homilia...</p>';
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/liturgia_diaria?ano=eq.${ano}&mes=eq.${mes}&dia=eq.${dia}&select=*`, {
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                const data = await response.json();
+                if (data && data.length > 0) {
+                    const item = data[0];
+                    const tempoBruto = item.tempo_liturgico || item.titulo_liturgico || '';
+                    const { linha1, linha2 } = formatarCabecalhoLiturgico(tempoBruto, ano, mes, dia);
+                    const refEv = normalizarTextoCaixa(item.referencia_evangelho || '');
+                    const textoEv = item.texto_evangelho || item.texto_evangelho_html || '';
+                    const autorH = normalizarTextoCaixa(item.autor_homilia || '');
+                    const fonteH = normalizarTextoCaixa(item.fonte_homilia || '');
+                    const homiliaH = item.homilia || item.homilia_html || '';
+                    if (secaoAtivaAtual === 'evangelho') {
+                        document.title = `Evangelho do Dia (${dataFormatada}) — Escritura & Tradição`;
+                    }
+                    let htmlSaida = `<div class="evangelho-cabecalho">`;
+                    htmlSaida += `<div class="evangelho-tempo">${linha1}</div>`;
+                    if (linha2) htmlSaida += `<div class="evangelho-festa">${linha2}</div>`;
+                    if (refEv) htmlSaida += `<div class="evangelho-ref">${refEv}</div>`;
+                    htmlSaida += `</div>`;
+                    if (textoEv) htmlSaida += `<div>${textoEv}</div>`;
+                    if (autorH || fonteH || homiliaH) {
+                        htmlSaida += `<hr class="evangelho-separador">`;
+                        if (autorH) htmlSaida += `<div class="homilia-autor">${autorH}</div>`;
+                        if (fonteH) htmlSaida += `<div class="homilia-fonte">${fonteH}</div>`;
+                        if (homiliaH) htmlSaida += `<div>${homiliaH}</div>`;
+                    }
+                    if (!textoEv && !homiliaH && item.conteudo_completo) {
+                        htmlSaida = `<div>${item.conteudo_completo}</div>`;
+                    }
+                    document.getElementById('evangelho-texto').innerHTML = htmlSaida;
+                } else {
+                    document.getElementById('evangelho-texto').innerHTML = `<p class="loading-text">Ainda não há Evangelho cadastrado para ${dataFormatada}.</p>`;
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('evangelho-texto').innerHTML = '<p class="loading-text">Erro ao carregar o Evangelho do Dia.</p>';
+            }
+        }
+        function setTodayHoras(atualizarUrl = true) {
+            document.getElementById('date-horas').value = obterDataHojeLiturgia();
+            fetchHorasFromSupabase(atualizarUrl);
+        }
+        function navegarHoras(deltaDias) {
+            const inputData = document.getElementById('date-horas');
+            const atual = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            const proxima = deslocarDataISO(atual, deltaDias);
+            if (proxima < DATA_MIN_LITURGIA || proxima > DATA_MAX_LITURGIA) return;
+            inputData.value = proxima;
+            fetchHorasFromSupabase(true);
+        }
+        function montarBlocoOficio(titulo, html) {
+            if (!html || !html.trim()) return '';
+            return `<div class="oficio-bloco"><div class="oficio-parte-titulo">${titulo}</div><div>${html}</div></div>`;
+        }
+        async function fetchHorasFromSupabase(atualizarUrl = true) {
+            const inputData = document.getElementById('date-horas');
+            const dateInput = normalizarDataLiturgia(inputData.value || obterDataHojeLiturgia());
+            inputData.value = dateInput;
+            const horaSlug = document.getElementById('hora-select').value || 'oficio-leituras';
+            const nomeHora = NOMES_HORAS[horaSlug] || 'Ofício das Leituras';
+            if (atualizarUrl && secaoAtivaAtual === 'horas') {
+                atualizarEnderecoURL('/horas', { data: dateInput, hora: horaSlug });
+            }
+            const parts = dateInput.split('-');
+            const ano = parseInt(parts[0], 10);
+            const mes = parseInt(parts[1], 10);
+            const dia = parseInt(parts[2], 10);
+            const dataFormatada = `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
+            document.getElementById('horas-title').textContent = nomeHora;
+            document.getElementById('horas-texto').innerHTML = `<p class="loading-text">Buscando ${nomeHora} de ${dataFormatada}...</p>`;
+            try {
+                const url = `${SUPABASE_URL}/rest/v1/liturgia_das_horas?ano=eq.${ano}&mes=eq.${mes}&dia=eq.${dia}&hora=eq.${encodeURIComponent(horaSlug)}&select=*`;
+                const response = await fetch(url, {
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                const data = response.ok ? await response.json() : [];
+                if (data && data.length > 0) {
+                    const item = data[0];
+                    const tempoBruto = item.tempo_liturgico || '';
+                    const { linha1, linha2 } = formatarCabecalhoLiturgico(tempoBruto, ano, mes, dia);
+                    const celebracao = item.titulo_celebracao ? normalizarTextoCaixa(item.titulo_celebracao) : linha2;
+                    if (secaoAtivaAtual === 'horas') {
+                        document.title = `${nomeHora} (${dataFormatada}) — Escritura & Tradição`;
+                    }
+                    let htmlSaida = `<div class="evangelho-cabecalho">`;
+                    htmlSaida += `<div class="evangelho-tempo">${linha1}</div>`;
+                    if (celebracao) htmlSaida += `<div class="evangelho-festa">${celebracao}</div>`;
+                    htmlSaida += `<div class="evangelho-ref">${nomeHora}</div>`;
+                    htmlSaida += `</div>`;
+                    if (item.conteudo_completo_html && item.conteudo_completo_html.trim()) {
+                        htmlSaida += `<div>${item.conteudo_completo_html}</div>`;
+                    } else {
+                        const partes = [
+                            montarBlocoOficio('Invitatório', item.invitatorio_html),
+                            montarBlocoOficio('Hino', item.hino_html),
+                            montarBlocoOficio('Salmodia', item.salmodia_html),
+                            montarBlocoOficio('Leitura Breve', item.leitura_breve_html),
+                            montarBlocoOficio('Responsório', item.responsorio_html),
+                            montarBlocoOficio('Cântico Evangélico', item.cantico_evangelico_html),
+                            montarBlocoOficio('Preces', item.preces_html),
+                            montarBlocoOficio('Oração Conclusiva', item.oracao_conclusiva_html)
+                        ].filter(Boolean);
+                        if (partes.length > 0) {
+                            htmlSaida += partes.join('');
+                        } else {
+                            htmlSaida += `<p class="loading-text">Texto de ${nomeHora} para ${dataFormatada} ainda não cadastrado.</p>`;
+                        }
+                    }
+                    document.getElementById('horas-texto').innerHTML = htmlSaida;
+                } else {
+                    if (secaoAtivaAtual === 'horas') {
+                        document.title = `${nomeHora} (${dataFormatada}) — Escritura & Tradição`;
+                    }
+                    document.getElementById('horas-texto').innerHTML = `
+                        <div class="evangelho-cabecalho">
+                            <div class="evangelho-tempo">${dataFormatada}</div>
+                            <div class="evangelho-ref">${nomeHora}</div>
+                        </div>
+                        <p class="loading-text">Ainda não há ${nomeHora} cadastrado para ${dataFormatada} na tabela <strong>liturgia_das_horas</strong>.</p>
+                    `;
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('horas-texto').innerHTML = '<p class="loading-text">Erro ao carregar a Liturgia das Horas.</p>';
+            }
+        }
+        const bookChapters = {
+            'genesis': 50, 'exodo': 40, 'levitico': 27, 'numeros': 36, 'deuteronomio': 34,
+            'josue': 24, 'juizes': 21, 'rute': 4, '1samuel': 31, '2samuel': 24,
+            '1reis': 22, '2reis': 25, '1cronicas': 29, '2cronicas': 36, 'esdras': 10,
+            'neemias': 13, 'tobias': 14, 'judite': 16, 'ester': 16, '1macabeus': 16, '2macabeus': 15,
+            'jo': 42, 'salmos': 150, 'proverbios': 31, 'eclesiastes': 12, 'canticos': 8,
+            'sabedoria': 19, 'eclesiastico': 51, 'isaias': 66, 'jeremias': 52, 'lamentacoes': 5,
+            'baruc': 6, 'ezequiel': 48, 'daniel': 14, 'oseias': 14, 'joel': 4,
+            'amos': 9, 'abdias': 1, 'jonas': 4, 'miqueias': 7, 'naum': 3,
+            'habacuc': 3, 'sofonias': 3, 'ageu': 2, 'zacarias': 14, 'malaquias': 3,
+            'mateus': 28, 'marcos': 16, 'lucas': 24, 'joao': 21, 'atos': 28,
+            'romanos': 16, '1corintios': 16, '2corintios': 13, 'galatas': 6, 'efesios': 6,
+            'filipenses': 4, 'colossenses': 4, '1tessalonicenses': 5, '2tessalonicenses': 3,
+            '1timoteo': 6, '2timoteo': 4, 'tito': 3, 'filemon': 1, 'hebreus': 13,
+            'tiago': 5, '1pedro': 5, '2pedro': 3, '1joao': 5, '2joao': 1, '3joao': 1,
+            'judas': 1, 'apocalipse': 22
+        };
+        const ordemLivros = Object.keys(bookChapters);
+        function navegarEscritura(deltaCap) {
+            const bookSelect = document.getElementById('book-select');
+            const chapterSelect = document.getElementById('chapter-select');
+            const livroAtual = bookSelect.value;
+            const capAtual = parseInt(chapterSelect.value, 10) || 1;
+            const totalCapsAtual = bookChapters[livroAtual] || 1;
+            const idxLivro = ordemLivros.indexOf(livroAtual);
+            const novoCap = capAtual + deltaCap;
+            if (novoCap >= 1 && novoCap <= totalCapsAtual) {
+                chapterSelect.value = String(novoCap);
+                fetchChapterFromSupabase(true);
+                return;
+            }
+            if (novoCap > totalCapsAtual && idxLivro < ordemLivros.length - 1) {
+                bookSelect.value = ordemLivros[idxLivro + 1];
+                updateChapterOptions(1, true);
+                return;
+            }
+            if (novoCap < 1 && idxLivro > 0) {
+                const livroAnterior = ordemLivros[idxLivro - 1];
+                bookSelect.value = livroAnterior;
+                updateChapterOptions(bookChapters[livroAnterior] || 1, true);
+            }
+        }
+        function updateChapterOptions(capituloInicial = 1, buscarAgora = false) {
+            const bookSelect = document.getElementById('book-select').value;
+            const chapterSelect = document.getElementById('chapter-select');
+            const totalChapters = bookChapters[bookSelect] || 1;
+            chapterSelect.innerHTML = '';
+            for (let i = 1; i <= totalChapters; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Capítulo ${i}`;
+                chapterSelect.appendChild(opt);
+            }
+            chapterSelect.value = String(capituloInicial);
+            if (buscarAgora) fetchChapterFromSupabase(true);
+        }
+        async function fetchChapterFromSupabase(atualizarUrl = true) {
+            let rawBook = document.getElementById('book-select').value;
+            let book = rawBook.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const chapter = document.getElementById('chapter-select').value || '1';
+            if (atualizarUrl && secaoAtivaAtual === 'escritura') {
+                atualizarEnderecoURL('/escritura', { livro: rawBook, cap: chapter });
+            }
+            document.getElementById('display-title').textContent = 'Carregando...';
+            document.getElementById('display-text').innerHTML = '<p class="loading-text">Carregando capítulo...</p>';
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/capitulos?livro=eq.${encodeURIComponent(book)}&capitulo=eq.${encodeURIComponent(chapter)}&select=*`, {
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                const data = await response.json();
+                if (data && data.length > 0) {
+                    const cap = data[0];
+                    const nomeLivroExibicao = document.getElementById('book-select').options[document.getElementById('book-select').selectedIndex].text;
+                    const tituloCap = cap.titulo_capitulo || `${nomeLivroExibicao} ${chapter}`;
+                    document.getElementById('display-title').textContent = tituloCap;
+                    if (secaoAtivaAtual === 'escritura') {
+                        document.title = `${tituloCap} — Escritura & Tradição`;
+                    }
+                    const captionEl = document.getElementById('display-image-caption');
+                    if (cap.imagem_url && cap.imagem_url.trim() !== "") {
+                        document.getElementById('display-image').src = cap.imagem_url.trim();
+                        if (cap.imagem_legenda && cap.imagem_legenda.trim() !== "") {
+                            captionEl.textContent = cap.imagem_legenda.trim();
+                            captionEl.style.display = 'block';
+                        } else {
+                            captionEl.textContent = '';
+                            captionEl.style.display = 'none';
+                        }
+                        document.getElementById('image-frame').style.display = 'flex';
+                    } else {
+                        captionEl.textContent = '';
+                        captionEl.style.display = 'none';
+                        document.getElementById('image-frame').style.display = 'none';
+                    }
+                    document.getElementById('display-text').innerHTML = cap.texto_biblico || '<p class="loading-text">Capítulo sem conteúdo.</p>';
+                    document.getElementById('text-comentario').innerHTML = cap.comentario_completo || '<p>Comentário em breve.</p>';
+                    document.getElementById('text-geografia').innerHTML = cap.curiosidades_geografia || '<p>Notas em breve.</p>';
+                    document.getElementById('text-reflexao').innerHTML = cap.reflexao_perguntas || '<p>Reflexão em breve.</p>';
+                } else {
+                    const nomeLivroExibicao = document.getElementById('book-select').options[document.getElementById('book-select').selectedIndex].text;
+                    document.getElementById('display-title').textContent = `${nomeLivroExibicao} ${chapter}`;
+                    document.getElementById('display-image-caption').style.display = 'none';
+                    document.getElementById('image-frame').style.display = 'none';
+                    document.getElementById('display-text').innerHTML = '<p class="loading-text">Este capítulo ainda não foi cadastrado no banco.</p>';
+                    document.getElementById('text-comentario').innerHTML = '<p>Sem comentário disponível.</p>';
+                    document.getElementById('text-geografia').innerHTML = '<p>Sem notas disponíveis.</p>';
+                    document.getElementById('text-reflexao').innerHTML = '<p>Sem reflexão disponível.</p>';
+                }
+                escrituraCarregada = true;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('display-title').textContent = 'Erro de Conexão';
+                document.getElementById('display-text').innerHTML = '<p class="loading-text">Não foi possível carregar o capítulo agora.</p>';
+            }
+        }
+        document.addEventListener('keydown', function(e) {
+            const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+            if (e.key === 'Escape') {
+                fecharModalApoio();
+                return;
+            }
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            navegarAtual(e.key === 'ArrowLeft' ? -1 : 1);
+        });
+        (function initApp() {
+            const params = new URLSearchParams(window.location.search);
+            const path = window.location.pathname.toLowerCase();
+            const livroParam = params.get('livro');
+            const capParam = parseInt(params.get('cap'), 10) || 1;
+            if (livroParam && bookChapters[livroParam]) {
+                document.getElementById('book-select').value = livroParam;
+            }
+            const totalCapLivro = bookChapters[document.getElementById('book-select').value] || 1;
+            updateChapterOptions(Math.min(Math.max(capParam, 1), totalCapLivro), false);
+            const dataParam = params.get('data');
+            if (dataParam) {
+                document.getElementById('date-santo').value = dataParam;
+                const dataLiturgiaParam = normalizarDataLiturgia(dataParam);
+                document.getElementById('date-evangelho').value = dataLiturgiaParam;
+                document.getElementById('date-horas').value = dataLiturgiaParam;
+            }
+            if (!document.getElementById('date-evangelho').value) {
+                document.getElementById('date-evangelho').value = obterDataHojeLiturgia();
+            }
+            if (!document.getElementById('date-horas').value) {
+                document.getElementById('date-horas').value = obterDataHojeLiturgia();
+            }
+            const horaParam = params.get('hora');
+            if (horaParam && NOMES_HORAS[horaParam]) {
+                document.getElementById('hora-select').value = horaParam;
+            }
+            let secaoInicial = 'escritura';
+            if (path.includes('santo') || params.get('secao') === 'santo') secaoInicial = 'santo';
+            else if (path.includes('evangelho') || params.get('secao') === 'evangelho') secaoInicial = 'evangelho';
+            else if (path.includes('horas') || params.get('secao') === 'horas') secaoInicial = 'horas';
+            switchApp(secaoInicial, false);
+        })();
+    </script>
+</body>
+</html>
